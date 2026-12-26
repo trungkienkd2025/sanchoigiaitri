@@ -209,15 +209,11 @@
                             <div class="text-lg sm:text-xl font-black leading-none"><span id="heroGameCount">34</span> trò chơi</div>
                         </div>
                     </div>
-                    <div id="firebaseStatusBadge" class="px-3.5 py-2.5 rounded-2xl bg-slate-950/35 border border-white/15 text-xs font-bold text-emerald-200 flex items-center gap-1.5">
-                        <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-                        <span>Lưu cục bộ</span>
-                    </div>
-                    <div id="bannerClockBadge" class="px-3.5 py-2.5 rounded-2xl bg-white/15 border border-white/30 text-white flex items-center gap-2 shadow-xs">
-                        <span class="text-xl">🕒</span>
+                    <div id="visitCounterBadge" class="px-3.5 py-2.5 rounded-2xl bg-white/15 border border-white/30 text-white flex items-center gap-2 shadow-xs">
+                        <span class="text-xl">👁️</span>
                         <div class="text-left">
-                            <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-200">Thời gian thực</div>
-                            <div id="bannerClockText" class="text-xs sm:text-sm font-black leading-tight tabular-nums">--:--:-- • --/--/----</div>
+                            <div class="text-[10px] font-extrabold uppercase tracking-wider text-cyan-200">Lượt truy cập</div>
+                            <div class="text-xs sm:text-sm font-black leading-tight tabular-nums"><span id="visitCounterText">--</span> • <span class="text-emerald-300"><span id="onlineCounterText">1</span> online</span></div>
                         </div>
                     </div>
                 </div>
@@ -6029,6 +6025,57 @@
             if (bEl) bEl.textContent = full;
         }
 
+
+        function initVisitCounter() {
+            var visitEl = document.getElementById('visitCounterText');
+            var onlineEl = document.getElementById('onlineCounterText');
+            if (!visitEl) return;
+
+            var localVisits = parseInt(localStorage.getItem('sanchoi_visits_v1') || '0', 10) || 0;
+            if (!sessionStorage.getItem('sanchoi_visit_counted')) {
+                localVisits += 1;
+                localStorage.setItem('sanchoi_visits_v1', String(localVisits));
+                sessionStorage.setItem('sanchoi_visit_counted', '1');
+            }
+            visitEl.textContent = localVisits.toLocaleString('vi-VN');
+
+            if (typeof firebaseDbRef !== 'undefined' && firebaseDbRef) {
+                try {
+                    var visitRef = firebaseDbRef.ref('stats/totalVisits');
+                    if (!sessionStorage.getItem('sanchoi_fb_visit_counted')) {
+                        sessionStorage.setItem('sanchoi_fb_visit_counted', '1');
+                        visitRef.transaction(function(current) {
+                            return (current || 0) + 1;
+                        });
+                    }
+                    visitRef.on('value', function(snap) {
+                        var val = snap.val();
+                        if (typeof val === 'number') {
+                            visitEl.textContent = val.toLocaleString('vi-VN');
+                        }
+                    });
+
+                    var connectedRef = firebaseDbRef.ref('.info/connected');
+                    var onlineListRef = firebaseDbRef.ref('stats/online');
+                    connectedRef.on('value', function(snap) {
+                        if (snap.val() === true) {
+                            var con = onlineListRef.push();
+                            con.onDisconnect().remove();
+                            con.set({ at: Date.now(), name: (studentInfo && studentInfo.name) || 'Khách' });
+                        }
+                    });
+                    onlineListRef.on('value', function(snap) {
+                        if (onlineEl) {
+                            var count = snap.numChildren ? snap.numChildren() : 1;
+                            onlineEl.textContent = Math.max(1, count);
+                        }
+                    });
+                } catch (e) {
+                    console.error('Lỗi bộ đếm truy cập Firebase:', e);
+                }
+            }
+        }
+
         window.addEventListener('DOMContentLoaded', function() {
             try { updateGamesCountIndicators(); } catch (e) { console.error(e); }
             try { renderGamesGrid(ALL_GAMES); } catch (e) { console.error(e); }
@@ -6048,6 +6095,7 @@
                 updateLiveClock();
                 setInterval(updateLiveClock, 1000);
             } catch (e) { console.error(e); }
+            try { initVisitCounter(); } catch (e) { console.error(e); }
         });
     </script>
 </body>
