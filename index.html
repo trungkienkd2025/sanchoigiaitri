@@ -6031,28 +6031,34 @@
             var onlineEl = document.getElementById('onlineCounterText');
             if (!visitEl) return;
 
-            var localVisits = parseInt(localStorage.getItem('sanchoi_visits_v1') || '0', 10) || 0;
-            if (!sessionStorage.getItem('sanchoi_visit_counted')) {
-                localVisits += 1;
-                localStorage.setItem('sanchoi_visits_v1', String(localVisits));
-                sessionStorage.setItem('sanchoi_visit_counted', '1');
-            }
+            // Mỗi lần mở lại / tải lại trang đều tăng +1 (không bị kẹt sessionStorage)
+            var localVisits = (parseInt(localStorage.getItem('sanchoi_visits_v1') || '0', 10) || 0) + 1;
+            localStorage.setItem('sanchoi_visits_v1', String(localVisits));
             visitEl.textContent = localVisits.toLocaleString('vi-VN');
 
             if (typeof firebaseDbRef !== 'undefined' && firebaseDbRef) {
                 try {
                     var visitRef = firebaseDbRef.ref('stats/totalVisits');
-                    if (!sessionStorage.getItem('sanchoi_fb_visit_counted')) {
-                        sessionStorage.setItem('sanchoi_fb_visit_counted', '1');
-                        visitRef.transaction(function(current) {
-                            return (current || 0) + 1;
-                        });
-                    }
+                    visitRef.transaction(function(current) {
+                        return (current || 0) + 1;
+                    }, function(error, committed, snapshot) {
+                        if (error) {
+                            console.error('Lỗi ghi stats/totalVisits:', error);
+                            if (typeof showToast === 'function') {
+                                showToast('Chưa ghi được lượt truy cập lên Firebase (kiểm tra Rules nhánh stats)!', '⚠️');
+                            }
+                        } else if (committed && snapshot && typeof snapshot.val() === 'number') {
+                            visitEl.textContent = snapshot.val().toLocaleString('vi-VN');
+                        }
+                    });
+
                     visitRef.on('value', function(snap) {
                         var val = snap.val();
                         if (typeof val === 'number') {
                             visitEl.textContent = val.toLocaleString('vi-VN');
                         }
+                    }, function(error) {
+                        console.error('Lỗi đọc stats/totalVisits:', error);
                     });
 
                     var connectedRef = firebaseDbRef.ref('.info/connected');
