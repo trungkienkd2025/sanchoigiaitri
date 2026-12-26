@@ -1955,6 +1955,7 @@
         };
 
         var DEFAULT_YT_URL = 'https://www.youtube.com/watch?v=-jR8tS8aH3E';
+        var DEFAULT_FB_CFG = '{"apiKey":"AIzaSyDnkObaFrJWhnc9YYTXy8IWZAKuKK4xuIA","authDomain":"sanchoigiaitri-599b7.firebaseapp.com","databaseURL":"https://sanchoigiaitri-599b7-default-rtdb.asia-southeast1.firebasedatabase.app","projectId":"sanchoigiaitri-599b7","storageBucket":"sanchoigiaitri-599b7.firebasestorage.app","messagingSenderId":"115166300839","appId":"1:115166300839:web:bc5d49b915eaf6a5682982","measurementId":"G-XCD317CZB2"}';
         var gameRecords = [];
         var totalStars = 0;
         var currentAvatar = '🦉';
@@ -5428,7 +5429,7 @@
                 updateAdminYtToggleLabel();
                 document.getElementById('adminYtUrl').value = cfg.url;
                 document.getElementById('adminYtDuration').value = String(cfg.sec);
-                document.getElementById('adminFirebaseConfig').value = localStorage.getItem(STORAGE_KEYS.FB_CFG) || '';
+                document.getElementById('adminFirebaseConfig').value = localStorage.getItem(STORAGE_KEYS.FB_CFG) || DEFAULT_FB_CFG;
                 var cInfo = getContactInfo();
                 document.getElementById('adminContactName').value = cInfo.name;
                 document.getElementById('adminContactPhone').value = cInfo.phone;
@@ -6001,19 +6002,7 @@
             });
         }
 
-        var DEFAULT_FB_CFG = `{
-          apiKey: "AIzaSyA2pkXOtmdirw0TYgNCLpQ4_cgxr429ysQ",
-          authDomain: "khohoclieuso-afa3c.firebaseapp.com",
-          databaseURL: "https://khohoclieuso-afa3c-default-rtdb.asia-southeast1.firebasedatabase.app",
-          projectId: "khohoclieuso-afa3c",
-          storageBucket: "khohoclieuso-afa3c.firebasestorage.app",
-          messagingSenderId: "574661937513",
-          appId: "1:574661937513:web:061e3e9f0568e119d195f8",
-          measurementId: "G-07VW2C5DFK"
-        }`;
-
-
-        function updateLiveClock() {
+function updateLiveClock() {
             var now = new Date();
             var pad = function(n) { return n < 10 ? '0' + n : String(n); };
             var timeStr = pad(now.getHours()) + ':' + pad(now.getMinutes()) + ':' + pad(now.getSeconds());
@@ -6038,14 +6027,14 @@
 
             if (typeof firebaseDbRef !== 'undefined' && firebaseDbRef) {
                 try {
-                    var visitRef = firebaseDbRef.ref('stats/totalVisits');
+                    var visitRef = firebaseDbRef.ref('sanchoigiaitri_stats/totalVisits');
                     visitRef.transaction(function(current) {
                         return (current || 0) + 1;
                     }, function(error, committed, snapshot) {
                         if (error) {
-                            console.error('Lỗi ghi stats/totalVisits:', error);
-                            if (typeof showToast === 'function') {
-                                showToast('Chưa ghi được lượt truy cập lên Firebase (kiểm tra Rules nhánh stats)!', '⚠️');
+                            console.error('Lỗi ghi sanchoigiaitri_stats/totalVisits:', error);
+                            if (error && error.code !== 'PERMISSION_DENIED' && typeof showToast === 'function') {
+                                showToast('Chưa ghi được lượt truy cập lên Firebase (kiểm tra Rules nhánh sanchoigiaitri_stats)!', '⚠️');
                             }
                         } else if (committed && snapshot && typeof snapshot.val() === 'number') {
                             visitEl.textContent = snapshot.val().toLocaleString('vi-VN');
@@ -6058,11 +6047,11 @@
                             visitEl.textContent = val.toLocaleString('vi-VN');
                         }
                     }, function(error) {
-                        console.error('Lỗi đọc stats/totalVisits:', error);
+                        console.error('Lỗi đọc sanchoigiaitri_stats/totalVisits:', error);
                     });
 
                     var connectedRef = firebaseDbRef.ref('.info/connected');
-                    var onlineListRef = firebaseDbRef.ref('stats/online');
+                    var onlineListRef = firebaseDbRef.ref('sanchoigiaitri_stats/online');
                     connectedRef.on('value', function(snap) {
                         if (snap.val() === true) {
                             var con = onlineListRef.push();
@@ -6082,6 +6071,63 @@
             }
         }
 
+
+        function parseLooseFirebaseConfig(raw) {
+            if (!raw) return null;
+            if (typeof raw === 'object') return raw;
+            var str = String(raw).trim();
+            if (!str) return null;
+            try {
+                return JSON.parse(str);
+            } catch (e1) {}
+            // Hỗ trợ dán dạng JS object: const firebaseConfig = { ... }; hoặc { apiKey: '...' }
+            str = str.replace(/^(?:const|let|var)\s+firebaseConfig\s*=\s*/i, '');
+            str = str.replace(/;\s*$/, '');
+            // Bọc ngoặc kép cho key không có ngoặc kép
+            var normalized = str.replace(/([\{\,\s])([A-Za-z0-9_]+)\s*:/g, '$1"$2":');
+            // Đổi nháy đơn thành nháy kép nếu cần
+            normalized = normalized.replace(/'([^'\\]*(?:\\.[^'\\]*)*)'/g, '"$1"');
+            // Xóa dấu phẩy thừa trước }
+            normalized = normalized.replace(/,\s*([\}\]])/g, '$1');
+            return JSON.parse(normalized);
+        }
+
+        function initFirebaseFromRaw(raw) {
+            try {
+                var cfg = parseLooseFirebaseConfig(raw);
+                if (!cfg || !cfg.databaseURL) {
+                    cfg = parseLooseFirebaseConfig(DEFAULT_FB_CFG);
+                }
+                if (!cfg || !cfg.databaseURL) return false;
+                if (typeof firebase === 'undefined') return false;
+                var appName = 'sanchoigiaitri_app';
+                var app = null;
+                try {
+                    app = firebase.app(appName);
+                } catch (e) {
+                    app = firebase.initializeApp(cfg, appName);
+                }
+                firebaseDbRef = app.database();
+                return true;
+            } catch (e) {
+                console.warn('Cấu hình Firebase cũ không hợp lệ, tự động khôi phục mặc định:', e);
+                try {
+                    localStorage.removeItem(STORAGE_KEYS.FB_CFG);
+                    var fallbackCfg = JSON.parse(DEFAULT_FB_CFG);
+                    if (fallbackCfg && fallbackCfg.databaseURL && typeof firebase !== 'undefined') {
+                        var appName2 = 'sanchoigiaitri_app';
+                        var app2 = null;
+                        try { app2 = firebase.app(appName2); } catch (e2) { app2 = firebase.initializeApp(fallbackCfg, appName2); }
+                        firebaseDbRef = app2.database();
+                        return true;
+                    }
+                } catch (e3) {
+                    console.error('Lỗi khởi tạo Firebase mặc định:', e3);
+                }
+                return false;
+            }
+        }
+
         window.addEventListener('DOMContentLoaded', function() {
             try { updateGamesCountIndicators(); } catch (e) { console.error(e); }
             try { renderGamesGrid(ALL_GAMES); } catch (e) { console.error(e); }
@@ -6094,8 +6140,12 @@
             } catch (e) { console.error(e); }
             try { setupGlobalDelegation(); } catch (e) { console.error(e); }
             try {
-                var savedFb = localStorage.getItem(STORAGE_KEYS.FB_CFG) || DEFAULT_FB_CFG;
-                if (savedFb) initFirebaseFromRaw(savedFb);
+                var savedFb = localStorage.getItem(STORAGE_KEYS.FB_CFG);
+                if (savedFb && savedFb.indexOf('khohoclieuso-afa3c') !== -1) {
+                    localStorage.removeItem(STORAGE_KEYS.FB_CFG);
+                    savedFb = null;
+                }
+                initFirebaseFromRaw(savedFb || DEFAULT_FB_CFG);
             } catch (e) { console.error(e); }
             try {
                 updateLiveClock();
