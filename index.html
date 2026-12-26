@@ -106,6 +106,105 @@
             text-shadow: 0 1px 2px rgba(15, 23, 42, 0.45);
         }
 
+    
+        @keyframes wheelSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .train-wheel-spin { animation: wheelSpin 0.65s linear infinite; transform-box: fill-box; transform-origin: center; }
+        @keyframes trackScroll {
+            from { background-position: 0 0; }
+            to { background-position: -120px 0; }
+        }
+        .rail-sleeper-scroll {
+            background-image: repeating-linear-gradient(90deg, rgba(148,163,184,0.65) 0 10px, transparent 10px 28px);
+            animation: trackScroll 0.8s linear infinite;
+        }
+        @keyframes cloudDrift {
+            from { transform: translateX(0); }
+            to { transform: translateX(-180px); }
+        }
+        .cloud-drift { animation: cloudDrift 14s linear infinite; }
+
+    
+        @keyframes beeFlyAcross {
+            0% { left: -140px; transform: translateY(0px) scaleX(1); }
+            25% { transform: translateY(-18px) scaleX(1); }
+            49.9% { left: calc(100% - 140px); transform: translateY(6px) scaleX(1); }
+            50% { left: calc(100% - 140px); transform: translateY(6px) scaleX(-1); }
+            75% { transform: translateY(-16px) scaleX(-1); }
+            100% { left: -140px; transform: translateY(0px) scaleX(-1); }
+        }
+        .bee-fly-band {
+            position: relative;
+            width: 100%;
+            height: 112px;
+            overflow: hidden;
+        }
+        .bee-actor {
+            position: absolute;
+            top: 12px;
+            animation: beeFlyAcross 7.5s linear infinite;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+        }
+        @keyframes heroRunAcross {
+            0% { left: 2%; transform: scaleX(1); }
+            49.9% { left: calc(100% - 165px); transform: scaleX(1); }
+            50% { left: calc(100% - 165px); transform: scaleX(-1); }
+            99.9% { left: 2%; transform: scaleX(-1); }
+            100% { left: 2%; transform: scaleX(1); }
+        }
+        .hero-run-band {
+            position: relative;
+            width: 100%;
+            height: 136px;
+            overflow: hidden;
+        }
+        .hero-actor {
+            position: absolute;
+            bottom: 8px;
+            animation: heroRunAcross 6.5s linear infinite;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+        }
+        @keyframes lanternSway {
+            0%, 100% { transform: rotate(-6deg) translateY(0px); }
+            50% { transform: rotate(6deg) translateY(-8px); }
+        }
+        .lantern-sway { animation: lanternSway 2.4s ease-in-out infinite; }
+
+    
+        @keyframes slowWaveFloat {
+            0% { transform: translateX(-18%) translateY(0px) rotate(-1.5deg); }
+            50% { transform: translateX(18%) translateY(-10px) rotate(1.5deg); }
+            100% { transform: translateX(-18%) translateY(0px) rotate(-1.5deg); }
+        }
+        .slow-wave-badge { animation: slowWaveFloat 7.5s ease-in-out infinite; }
+
+        @keyframes slowOrbitDrift {
+            0% { transform: translate(-14%, 4px) scale(0.98); }
+            50% { transform: translate(14%, -8px) scale(1.03); }
+            100% { transform: translate(-14%, 4px) scale(0.98); }
+        }
+        .slow-orbit-badge { animation: slowOrbitDrift 8.2s ease-in-out infinite; }
+
+        @keyframes slowMarqueeRail {
+            0% { transform: translateX(26%); }
+            100% { transform: translateX(-34%); }
+        }
+        .slow-marquee-word { animation: slowMarqueeRail 11s linear infinite; }
+
+        @keyframes slowPulseGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.45); transform: translateY(0px); }
+            50% { box-shadow: 0 0 24px 6px rgba(56, 189, 248, 0.35); transform: translateY(-6px); }
+        }
+        .slow-pulse-card { animation: slowPulseGlow 5.5s ease-in-out infinite; }
+
     </style>
 </head>
 <body class="text-slate-800 antialiased selection:bg-blue-200 selection:text-blue-900">
@@ -472,18 +571,7 @@
                         <button type="button" onclick="closeGameModal()" class="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-black text-sm sm:text-base rounded-2xl cursor-pointer">⬅️ Quay lại danh sách trò chơi</button>
                     </div>
 
-                    <!-- TRÒ GÕ & CHUỘT MỞ RỘNG (11..20) -->
-                    <div id="extraLabGameBox" class="hidden flex-1 flex flex-col justify-between gap-3">
-                        <div class="flex flex-wrap items-center justify-between gap-2 bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-3.5 shrink-0">
-                            <span id="extraLabTitleBar" class="text-sm sm:text-lg font-black text-indigo-950">🎮 Thử thách Tin học</span>
-                            <div class="flex items-center gap-3 text-sm sm:text-base font-black">
-                                <span class="text-emerald-700">Tiến độ: <span id="extraLabProg">0</span>/12</span>
-                                <span class="text-amber-600">Điểm: <span id="extraLabScore">0</span>đ</span>
-                                <button type="button" onclick="startExtraLabGame()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm cursor-pointer">▶ Bắt đầu lại</button>
-                            </div>
-                        </div>
-                        <div id="extraLabArena" class="relative flex-1 min-h-[54vh] rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-blue-900 border-3 border-indigo-400 p-6 flex flex-col items-center justify-center text-white overflow-hidden"></div>
-                    </div>
+                    
                 </div>
             </div>
             <div class="bg-slate-50 border-t border-slate-200 px-5 py-2 text-center text-xs font-semibold text-slate-500 shrink-0">
@@ -1520,6 +1608,19 @@
                             <button type="button" onclick="startCakeDecorGame()" class="px-5 py-2 bg-rose-500 hover:bg-rose-600 text-white font-black text-sm sm:text-base rounded-xl cursor-pointer">↺ Làm bánh mới</button>
                         </div>
                         <div id="cakeDecorArena" class="flex-1 rounded-3xl bg-gradient-to-b from-pink-50 via-amber-50 to-rose-100 border-3 border-rose-300 p-5 grid grid-cols-1 md:grid-cols-3 gap-4 items-center"></div>
+                    </div>
+
+                    <!-- TRÒ GÕ & CHUỘT MỞ RỘNG (11..20) -->
+                    <div id="extraLabGameBox" class="hidden flex-1 flex flex-col justify-between gap-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2 bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-3.5 shrink-0">
+                            <span id="extraLabTitleBar" class="text-sm sm:text-lg font-black text-indigo-950">🎮 Thử thách Tin học</span>
+                            <div class="flex items-center gap-3 text-sm sm:text-base font-black">
+                                <span class="text-emerald-700">Tiến độ: <span id="extraLabProg">0</span>/12</span>
+                                <span class="text-amber-600">Điểm: <span id="extraLabScore">0</span>đ</span>
+                                <button type="button" onclick="startExtraLabGame()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm cursor-pointer">▶ Bắt đầu lại</button>
+                            </div>
+                        </div>
+                        <div id="extraLabArena" class="relative flex-1 min-h-[54vh] rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-blue-900 border-3 border-indigo-400 p-6 flex flex-col items-center justify-center text-white overflow-hidden"></div>
                     </div>
 
                 </div>
@@ -3165,9 +3266,17 @@
             });
             var extraBox = document.getElementById('extraLabGameBox');
             if (extraBox) {
-                extraBox.classList.toggle('hidden', sub !== 'extra');
-                if (sub === 'extra') {
-                    window._currentExtraKey = tab + ':' + (currentPendingGameId ? (window._lastClickedLabId || '').replace('lab:', '').split(':')[1] : 'morse');
+                var isExtraGame = (sub === 'extra') || (IT_LAB_CATALOG[tab + ':' + sub] && IT_LAB_CATALOG[tab + ':' + sub].sub === 'extra');
+                extraBox.classList.toggle('hidden', !isExtraGame);
+                if (isExtraGame) {
+                    var lastId = (window._lastClickedLabId || '').replace('lab:', '');
+                    if (IT_LAB_CATALOG[tab + ':' + sub] && IT_LAB_CATALOG[tab + ':' + sub].sub === 'extra') {
+                        window._currentExtraKey = tab + ':' + sub;
+                    } else if (lastId && lastId.indexOf(':') !== -1) {
+                        window._currentExtraKey = lastId;
+                    } else {
+                        window._currentExtraKey = tab + ':morse';
+                    }
                     startExtraLabGame();
                     return;
                 }
@@ -4561,18 +4670,204 @@
         }
 
 
-        var EXTRA_PROMPTS = {
-            'typing:morse': ['12A', '34B', '56C', '78D', '90E', 'F12', 'G34', 'H56', 'K78', 'L90', 'M24', 'N68'],
-            'typing:rhythm': ['FJ', 'DK', 'SL', 'FJF', 'DKD', 'SLS', 'FJDK', 'SLFJ', 'KDJF', 'LSAF', 'JFDK', 'KSLF'],
-            'typing:vocab': ['HOC', 'BAN', 'SACH', 'TIN', 'MAY', 'SAO', 'CHU', 'SO', 'LOA', 'DEN', 'LOP', 'THAY'],
-            'typing:jungle': ['CAY', 'LA', 'HOA', 'RUNG', 'SUOI', 'NUI', 'CHIM', 'THU', 'DAO', 'MUA', 'GIO', 'KHO'],
-            'typing:train': ['GA1', 'GA2', 'GA3', 'TOA4', 'TOA5', 'VE6', 'RAY7', 'DEN8', 'CO9', 'TAU10', 'SAN11', 'DICH'],
-            'typing:hero': ['TIA', 'KHIEN', 'BAY', 'SAO', 'DUNG', 'MANH', 'BAO', 'VE', 'NHANH', 'GIOI', 'VO', 'DICH'],
-            'typing:honey': ['MAT', 'ONG', 'HOA', 'VANG', 'TO', 'NGOT', 'BAY', 'XA', 'NHIEU', 'DAY', 'XINH', 'TUI'],
-            'typing:robot': ['DI', 'LEN', 'RẼ', 'QUAY', 'DUNG', 'QUET', 'DOC', 'GUI', 'NHAN', 'MO', 'KHOA', 'XONG'],
-            'typing:lantern': ['DEN', 'TRANG', 'SAO', 'DO', 'VANG', 'XANH', 'HONG', 'TIM', 'SANG', 'DEP', 'VUI', 'TET'],
-            'typing:champ': ['TINHOC', 'BANPHIM', 'CHUOT', 'MANHINH', 'THAYKIEN', 'HOCSINH', 'CHAMCHI', 'THONGMINH', 'TUYETVOI', 'CHIEN', 'THANG', '100SAO']
+        var EXTRA_THEMES = {
+            // === 10 TRÒ GÕ PHÍM MỞ RỘNG (11..20) — ĐA DẠNG & ĐỘ KHÓ TĂNG DẦN ===
+            'typing:morse': {
+                bg: 'from-slate-950 via-indigo-950 to-cyan-950',
+                hero: '📡⚡',
+                sceneIcons: ['🛰️', '📟', '🔋', '⚡', '📶'],
+                banner: 'Trạm thu phát tín hiệu — Gõ đúng mã số & ký hiệu tăng dần độ khó để phát sóng!',
+                actionText: 'Đã phát sóng',
+                unit: 'tín hiệu',
+                prompts: ['A1', 'B2', 'C3', 'D4E', 'F56', 'G7H', 'K89M', 'N0P2', 'R3S4T', 'U5V6W', 'X7Y8Z9', 'TINHOC2026'],
+                trackMode: 'signal'
+            },
+            'typing:rhythm': {
+                bg: 'from-emerald-950 via-teal-900 to-lime-950',
+                hero: '🥁🎼',
+                sceneIcons: ['🎵', '🎶', '🎷', '🎸', '🥁'],
+                banner: 'Sân khấu nhịp điệu hàng phím — Từ 2 phím cơ bản lên chuỗi dài giữ nhịp chuẩn!',
+                actionText: 'Đúng nhịp',
+                unit: 'nhịp',
+                prompts: ['FJ', 'DK', 'SL', 'FJF', 'DKD', 'SLJ', 'FJDK', 'SLFA', 'KDJF', 'JFDKL', 'ASDFJ', 'FJKLASDF'],
+                trackMode: 'rhythm'
+            },
+            'typing:vocab': {
+                bg: 'from-amber-950 via-orange-900 to-rose-950',
+                hero: '📚🦉',
+                sceneIcons: ['📖', '✏️', '🎒', '🏫', '🌟'],
+                banner: 'Thư viện tri thức — Gõ từ vựng học tập từ ngắn đến dài để xếp sách lên kệ vàng!',
+                actionText: 'Đã xếp',
+                unit: 'cuốn sách',
+                prompts: ['LA', 'HOC', 'BAN', 'SACH', 'BUT', 'GIAO', 'LOP', 'THAY', 'TRUONG', 'TINHOC', 'THUVIEN', 'CHAMCHI'],
+                trackMode: 'shelf'
+            },
+            'typing:jungle': {
+                bg: 'from-green-950 via-emerald-900 to-teal-950',
+                hero: '🦜🗺️',
+                sceneIcons: ['🌴', '🌿', '🐒', '💎', '🧭'],
+                banner: 'Khám phá rừng xanh — Giải 12 mật mã thiên nhiên khó dần để mở kho báu!',
+                actionText: 'Đã mở',
+                unit: 'chặng rừng',
+                prompts: ['LA', 'CAY', 'HOA', 'NUI', 'SUOI', 'RUNG', 'CHIM', 'HOANG', 'KHOBAU', 'MATTHU', 'THIENNHIEN', 'KHAMPHA'],
+                trackMode: 'journey'
+            },
+            'typing:train': {
+                bg: 'from-blue-950 via-indigo-900 to-sky-950',
+                hero: '🚂🎫',
+                sceneIcons: ['🚃', '🛤️', '🚉', '🚦', '🏁'],
+                banner: 'Đoàn tàu chở chữ — Chữ trên mỗi toa đa dạng & khó dần từ dễ đến khó!',
+                actionText: 'Qua ga',
+                unit: 'nhà ga',
+                prompts: ['GA', 'VE', 'TAU', 'RAY', 'TOA', 'COI', 'DEN', 'CHUYEN', 'DUONG', 'NHAGA', 'TOCTHANH', 'VEDICH'],
+                trackMode: 'journey'
+            },
+            'typing:hero': {
+                bg: 'from-rose-950 via-purple-950 to-indigo-950',
+                hero: '🦸🛡️',
+                sceneIcons: ['⚡', '🔥', '💥', '🌟', '🏙️'],
+                banner: 'Siêu Nhân bảo vệ thành phố — Gõ từ năng lượng tăng dần để nạp khiên ánh sáng!',
+                actionText: 'Nạp năng lượng',
+                unit: 'cấp khiên',
+                prompts: ['TIA', 'BAY', 'SAO', 'LUA', 'GIO', 'MANH', 'KHIEN', 'BAOVE', 'DUNGCAM', 'ANHSANG', 'SIEUNHAN', 'CHIENBINH'],
+                trackMode: 'power'
+            },
+            'typing:honey': {
+                bg: 'from-yellow-900 via-amber-900 to-orange-950',
+                hero: '🐝🍯',
+                sceneIcons: ['🌼', '🌻', '🌸', '🌺', '🍯'],
+                banner: 'Vườn hoa mật ngọt — Gõ tên hoa & mật ngọt tăng dần giúp Ong Chăm đầy tổ!',
+                actionText: 'Thu hoạch',
+                unit: 'giọt mật',
+                prompts: ['TO', 'ONG', 'HOA', 'MAT', 'BAY', 'VANG', 'NGOT', 'CANH', 'VUON', 'MATONG', 'HOACUC', 'HUONGDUONG'],
+                trackMode: 'collect'
+            },
+            'typing:robot': {
+                bg: 'from-cyan-950 via-slate-900 to-blue-950',
+                hero: '🤖⚙️',
+                sceneIcons: ['💡', '🔧', '🖥️', '📡', '🔋'],
+                banner: 'Phòng thí nghiệm Robot — Nhập câu lệnh từ ngắn đến dài điều khiển Robot!',
+                actionText: 'Thực thi',
+                unit: 'câu lệnh',
+                prompts: ['DI', 'MO', 'LEN', 'BAT', 'TAT', 'QUAY', 'DUNG', 'QUET', 'GUI', 'CHAY', 'LAPTRINH', 'KHOIDONG'],
+                trackMode: 'power'
+            },
+            'typing:lantern': {
+                bg: 'from-red-950 via-orange-950 to-amber-900',
+                hero: '🏮🌕',
+                sceneIcons: ['🏮', '✨', '🌕', '🎆', '🐇'],
+                banner: 'Đêm hội trăng rằm — Gõ từ sáng tạo khó dần để thắp sáng từng chiếc đèn lồng!',
+                actionText: 'Thắp sáng',
+                unit: 'đèn lồng',
+                prompts: ['DO', 'DEN', 'SAO', 'TET', 'VUI', 'SANG', 'HONG', 'TRANG', 'TRUNGT', 'DENLONG', 'THOANG', 'MUACHOI'],
+                trackMode: 'collect'
+            },
+            'typing:champ': {
+                bg: 'from-amber-950 via-indigo-950 to-emerald-950',
+                hero: '🏆👑',
+                sceneIcons: ['🥇', '⌨️', '⭐', '🎖️', '👑'],
+                banner: 'Đấu trường Vô Địch 10 Ngón — Chinh phục 12 từ khóa độ khó tăng dần nhận +15 ⭐!',
+                actionText: 'Vượt qua',
+                unit: 'thử thách',
+                prompts: ['TIN', 'HOC', 'MAY', 'CHUOT', 'PHIM', 'BANPHIM', 'MANHINH', 'THAYKIEN', 'HOCSINH', 'CHAMCHI', 'THONGMINH', 'VODICH10NGON'],
+                trackMode: 'journey'
+            },
+
+            // === 10 TRÒ LUYỆN CHUỘT MỞ RỘNG (11..20) ===
+            'mouse:starclick': {
+                bg: 'from-indigo-950 via-amber-950 to-slate-950',
+                hero: '🌠⭐',
+                targetIcon: '⭐',
+                targetLabel: 'Bắn Sao!',
+                collectIcon: '🌟',
+                banner: 'Bầu trời đêm đầy sao — Nhấp chuột thật nhanh vào Ngôi Sao phát sáng!',
+                mode: 'moving'
+            },
+            'mouse:orb': {
+                bg: 'from-cyan-950 via-blue-950 to-indigo-950',
+                hero: '🧙‍♂️🔮',
+                targetIcon: '🔮',
+                targetLabel: 'Thu Cầu!',
+                collectIcon: '✨',
+                banner: 'Tháp Pha Lê — Nhấp chuẩn xác Quả Cầu Pha Lê đang dịch chuyển!',
+                mode: 'moving'
+            },
+            'mouse:gift': {
+                bg: 'from-rose-950 via-pink-900 to-amber-950',
+                hero: '🎂🎁',
+                targetIcon: '🎁',
+                targetLabel: 'Mở Quà!',
+                collectIcon: '🎀',
+                banner: 'Tiệc Sinh Nhật Vui Nhộn — Click thu gom 12 hộp quà bí mật!',
+                mode: 'grid_pick'
+            },
+            'mouse:garden': {
+                bg: 'from-emerald-950 via-green-900 to-lime-950',
+                hero: '🧚‍♀️🌻',
+                targetIcon: '🌱',
+                bloomIcon: '🌻',
+                targetLabel: 'Tưới Hoa!',
+                collectIcon: '🌺',
+                banner: 'Vườn Hoa Mùa Xuân — Nhấp chuột đánh thức 12 mầm cây nở hoa rực rỡ!',
+                mode: 'bloom'
+            },
+            'mouse:bubble': {
+                bg: 'from-sky-900 via-cyan-900 to-blue-950',
+                hero: '🐬🫧',
+                targetIcon: '🫧',
+                targetLabel: 'Chạm Bóng!',
+                collectIcon: '💧',
+                banner: 'Mặt Hồ Trong Xanh — Nhấp nổ 12 bong bóng nước trước khi tan biến!',
+                mode: 'moving'
+            },
+            'mouse:island': {
+                bg: 'from-amber-950 via-orange-950 to-yellow-950',
+                hero: '🏴‍☠️🗺️',
+                targetIcon: '🧰',
+                openIcon: '💎',
+                targetLabel: 'Mở Rương!',
+                collectIcon: '🪙',
+                banner: 'Đảo Kho Báu — Nhấp chuột mở 12 rương châu báu ẩn trên đảo hoang!',
+                mode: 'grid_pick'
+            },
+            'mouse:pair': {
+                bg: 'from-violet-950 via-purple-950 to-fuchsia-950',
+                hero: '🧩🎯',
+                pairPool: ['🐶', '🐱', '🐰', '🦊', '🐼', '🦁', '🐸', '🐧', '🦄', '🐝', '🐢', '🐬'],
+                banner: 'Ghép Đôi Biểu Tượng — Nhấp chọn biểu tượng bên dưới giống hệt mẫu phía trên!',
+                mode: 'match_sample'
+            },
+            'mouse:badge': {
+                bg: 'from-blue-950 via-indigo-950 to-sky-950',
+                hero: '🎖️🏫',
+                targetIcon: '🎖️',
+                decoyIcons: ['❌', '🪨', '🍂'],
+                targetLabel: 'Nhận Huy Hiệu!',
+                collectIcon: '🏅',
+                banner: 'Bảng Vàng Danh Dự — Nhấp đúng Huy Hiệu 🎖️ (tránh nhấp nhầm biểu tượng khác)!',
+                mode: 'avoid_decoy'
+            },
+            'mouse:candy': {
+                bg: 'from-pink-950 via-rose-900 to-purple-950',
+                hero: '🚀🍭',
+                targetIcon: '🍭',
+                targetLabel: 'Bắt Kẹo!',
+                collectIcon: '🍬',
+                banner: 'Vương Quốc Kẹo Ngọt — Click thu thập 12 viên kẹo cầu vồng bay lượn!',
+                mode: 'moving'
+            },
+            'mouse:master': {
+                bg: 'from-teal-950 via-emerald-950 to-cyan-950',
+                hero: '👑🖱️',
+                targetIcon: '💎',
+                decoyIcons: ['💣', '🌵'],
+                targetLabel: 'Click Chuẩn!',
+                collectIcon: '👑',
+                banner: 'Bậc Thầy Chuột Máy Tính — Thử thách tổng hợp tốc độ & độ chính xác (+15 ⭐)!',
+                mode: 'avoid_decoy'
+            }
         };
+
         var extraProg = 0, extraScore = 0, extraTargetWord = '';
         function startExtraLabGame() {
             isItLabGameCompleted = false;
@@ -4582,27 +4877,337 @@
             document.getElementById('extraLabTitleBar').textContent = '🎮 ' + meta.title;
             renderExtraStep();
         }
+
+        function renderTrainSceneHtml(extraProg, extraScore, extraTargetWord, theme) {
+            var prompts = theme.prompts;
+            var total = prompts.length;
+            var pct = Math.min(100, Math.round((extraProg / total) * 100));
+            var trainOffsetPct = Math.min(68, Math.round((extraProg / total) * 68));
+            var wagonsHtml = '';
+            for (var i = 0; i < 4; i++) {
+                var idx = (extraProg + i) % total;
+                var word = prompts[idx];
+                var isLead = (i === 0);
+                var wagonColors = [
+                    'from-amber-400 to-orange-500 border-amber-200',
+                    'from-sky-400 to-blue-600 border-sky-200',
+                    'from-emerald-400 to-teal-600 border-emerald-200',
+                    'from-violet-400 to-purple-600 border-violet-200'
+                ];
+                var wCls = wagonColors[i % wagonColors.length];
+                wagonsHtml +=
+                    '<div class="relative flex flex-col items-center shrink-0 ' + (isLead ? 'scale-105 z-10' : 'opacity-90') + '">' +
+                        '<div class="px-4 py-2.5 rounded-2xl bg-gradient-to-b ' + wCls + ' border-4 shadow-xl min-w-[112px] text-center ' + (isLead ? 'ring-4 ring-yellow-300' : '') + '">' +
+                            '<div class="text-[10px] font-black uppercase tracking-wider text-slate-950/80">' + (isLead ? '🎯 Gõ toa này' : 'Toa ' + (idx + 1)) + '</div>' +
+                            '<div class="font-mono font-black text-2xl sm:text-3xl text-slate-950 tracking-wider">' + word + '</div>' +
+                        '</div>' +
+                        '<div class="flex gap-5 -mt-2">' +
+                            '<span class="w-5 h-5 rounded-full bg-slate-900 border-4 border-slate-300 train-wheel-spin inline-block"></span>' +
+                            '<span class="w-5 h-5 rounded-full bg-slate-900 border-4 border-slate-300 train-wheel-spin inline-block"></span>' +
+                        '</div>' +
+                    '</div>' +
+                    (i < 3 ? '<div class="w-3 h-1.5 bg-slate-300 rounded-full self-center mb-2 shrink-0"></div>' : '');
+            }
+
+            return '' +
+                '<div class="w-full flex flex-wrap items-center justify-between gap-2 bg-white/10 border border-white/15 rounded-2xl px-4 py-2.5">' +
+                    '<div class="flex items-center gap-2 text-sm sm:text-base font-black text-amber-200"><span class="text-2xl">🚂</span><span>Đoàn tàu đang chạy — Gõ đúng chữ trên toa đầu để tàu vượt qua 12 nhà ga!</span></div>' +
+                    '<span class="text-xs font-extrabold px-3 py-1 rounded-full bg-black/30 text-cyan-200">Đã qua: ' + extraProg + '/' + total + ' ga (' + pct + '%)</span>' +
+                '</div>' +
+                '<div class="relative w-full flex-1 min-h-[270px] rounded-3xl bg-gradient-to-b from-sky-400 via-sky-200 to-emerald-200 border-4 border-blue-400 overflow-hidden flex flex-col justify-between p-4">' +
+                    '<div class="flex items-center justify-between text-3xl sm:text-4xl cloud-drift opacity-90 pointer-events-none">' +
+                        '<span>☁️</span><span>⛅</span><span>☁️</span><span>🏔️</span><span>🌲</span><span>🏡</span><span>🚉</span>' +
+                    '</div>' +
+                    '<div class="relative w-full h-36 flex items-end overflow-hidden">' +
+                        '<div class="flex items-end gap-1 transition-all duration-500" style="margin-left:' + trainOffsetPct + '%">' +
+                            '<div class="relative flex flex-col items-center shrink-0 mr-1">' +
+                                '<div class="px-4 py-2 rounded-2xl bg-gradient-to-b from-rose-500 to-red-700 border-4 border-rose-200 shadow-xl flex items-center gap-1.5">' +
+                                    '<span class="text-3xl">🚂</span>' +
+                                    '<span class="text-xs font-black text-white uppercase">Đầu máy</span>' +
+                                '</div>' +
+                                '<div class="flex gap-5 -mt-2">' +
+                                    '<span class="w-6 h-6 rounded-full bg-slate-950 border-4 border-amber-300 train-wheel-spin inline-block"></span>' +
+                                    '<span class="w-6 h-6 rounded-full bg-slate-950 border-4 border-amber-300 train-wheel-spin inline-block"></span>' +
+                                '</div>' +
+                            '</div>' +
+                            wagonsHtml +
+                        '</div>' +
+                    '</div>' +
+                    '<div class="w-full space-y-1">' +
+                        '<div class="w-full h-2.5 bg-slate-700 rounded-full"></div>' +
+                        '<div class="w-full h-3 bg-amber-900/70 rounded-md rail-sleeper-scroll flex items-center justify-between px-3 text-xs font-black text-amber-200">' +
+                            '<span>🚏 Ga xuất phát</span><span>🏁 Ga đích (' + pct + '%)</span>' +
+                        '</div>' +
+                    '</div>' +
+                '</div>' +
+                '<div class="w-full max-w-xl mx-auto flex flex-col sm:flex-row items-center gap-3">' +
+                    '<div class="px-4 py-3 rounded-2xl bg-amber-300 text-slate-950 font-mono font-black text-xl sm:text-2xl shrink-0">🚃 ' + extraTargetWord + '</div>' +
+                    '<input type="text" id="extraTypingInput" autocomplete="off" spellcheck="false" placeholder="Gõ chữ trên toa tàu đang chạy..." class="flex-1 w-full px-5 py-3.5 rounded-2xl border-4 border-amber-400 bg-slate-950 text-amber-300 font-mono font-black text-2xl sm:text-3xl text-center uppercase focus:outline-none">' +
+                '</div>';
+        }
+
+        function renderBeeFlySceneHtml(extraProg, extraScore, extraTargetWord, theme) {
+            var pool = theme.prompts;
+            var w2 = pool[(extraProg + 1) % pool.length];
+            var w3 = pool[(extraProg + 2) % pool.length];
+            var pct = Math.min(100, Math.round((extraProg / pool.length) * 100));
+            return '' +
+                '<div class="w-full flex flex-wrap items-center justify-between gap-2 bg-white/10 border border-white/15 rounded-2xl px-4 py-2.5">' +
+                    '<div class="flex items-center gap-2 text-sm sm:text-base font-black text-amber-200"><span class="text-2xl">🐝🍯</span><span>Đàn ong đang bay qua lại — Gõ chữ trên mình ong để thu mật!</span></div>' +
+                    '<span class="text-xs font-extrabold px-3 py-1 rounded-full bg-black/30 text-amber-300">Mật đã gom: ' + extraProg + '/' + pool.length + ' (' + pct + '%)</span>' +
+                '</div>' +
+                '<div class="relative w-full flex-1 min-h-[260px] rounded-3xl bg-gradient-to-b from-sky-300 via-amber-100 to-lime-300 border-4 border-amber-400 overflow-hidden flex flex-col justify-between p-4 text-slate-950">' +
+                    '<div class="flex justify-between text-3xl opacity-90 pointer-events-none"><span>☀️</span><span>🌼</span><span>🌻</span><span>🌸</span><span>🍯</span></div>' +
+                    '<div class="bee-fly-band">' +
+                        '<div class="bee-actor" style="animation-duration:6.5s;top:4px;">' +
+                            '<div class="px-3.5 py-1 rounded-2xl bg-amber-300 border-3 border-slate-900 font-mono font-black text-xl sm:text-2xl shadow-lg ring-4 ring-yellow-200">' + extraTargetWord + '</div>' +
+                            '<span class="text-5xl">🐝</span>' +
+                        '</div>' +
+                        '<div class="bee-actor" style="animation-duration:9s;animation-delay:-3s;top:52px;opacity:0.85;">' +
+                            '<div class="px-2.5 py-0.5 rounded-xl bg-white/90 border-2 border-amber-500 font-mono font-bold text-sm">' + w2 + '</div>' +
+                            '<span class="text-3xl">🐝</span>' +
+                        '</div>' +
+                    '</div>' +
+                    '<div class="bee-fly-band" style="height:68px;">' +
+                        '<div class="bee-actor" style="animation-duration:11s;animation-delay:-6s;top:2px;opacity:0.75;">' +
+                            '<span class="text-2xl">🐝</span>' +
+                            '<span class="px-2 py-0.5 rounded-lg bg-amber-100 font-mono font-bold text-xs">' + w3 + '</span>' +
+                        '</div>' +
+                    '</div>' +
+                '</div>' +
+                '<div class="w-full max-w-xl mx-auto flex items-center gap-3">' +
+                    '<div class="px-4 py-3 rounded-2xl bg-amber-300 text-slate-950 font-mono font-black text-xl shrink-0">🐝 ' + extraTargetWord + '</div>' +
+                    '<input type="text" id="extraTypingInput" autocomplete="off" spellcheck="false" placeholder="Gõ chữ trên mình con ong đang bay..." class="flex-1 px-5 py-3.5 rounded-2xl border-4 border-amber-400 bg-slate-950 text-amber-300 font-mono font-black text-2xl sm:text-3xl text-center uppercase focus:outline-none">' +
+                '</div>';
+        }
+
+        function renderHeroRunSceneHtml(extraProg, extraScore, extraTargetWord, theme) {
+            var pool = theme.prompts;
+            var pct = Math.min(100, Math.round((extraProg / pool.length) * 100));
+            return '' +
+                '<div class="w-full flex flex-wrap items-center justify-between gap-2 bg-white/10 border border-white/15 rounded-2xl px-4 py-2.5">' +
+                    '<div class="flex items-center gap-2 text-sm sm:text-base font-black text-amber-200"><span class="text-2xl">🦸🛡️</span><span>Siêu Nhân chạy qua lại bảo vệ thành phố — Gõ từ năng lượng!</span></div>' +
+                    '<span class="text-xs font-extrabold px-3 py-1 rounded-full bg-black/30 text-rose-200">Khiên: ' + extraProg + '/' + pool.length + ' (' + pct + '%)</span>' +
+                '</div>' +
+                '<div class="relative w-full flex-1 min-h-[260px] rounded-3xl bg-gradient-to-b from-indigo-950 via-purple-900 to-slate-900 border-4 border-rose-400 overflow-hidden flex flex-col justify-between p-4">' +
+                    '<div class="flex justify-between text-2xl sm:text-3xl opacity-85 pointer-events-none"><span>⚡</span><span>🏙️</span><span>🏢</span><span>🌆</span><span>🛡️</span></div>' +
+                    '<div class="hero-run-band">' +
+                        '<div class="hero-actor">' +
+                            '<div class="px-4 py-1.5 rounded-2xl bg-rose-500 text-white border-3 border-amber-300 font-mono font-black text-2xl sm:text-3xl shadow-xl">' + extraTargetWord + '</div>' +
+                            '<div class="flex items-center gap-1"><span class="text-6xl">🦸</span><span class="text-4xl">🛡️</span></div>' +
+                        '</div>' +
+                    '</div>' +
+                    '<div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden border border-white/20">' +
+                        '<div class="h-full bg-gradient-to-r from-rose-500 via-amber-400 to-cyan-400 transition-all duration-300" style="width:' + pct + '%"></div>' +
+                    '</div>' +
+                '</div>' +
+                '<div class="w-full max-w-xl mx-auto flex items-center gap-3">' +
+                    '<div class="px-4 py-3 rounded-2xl bg-rose-500 text-white font-mono font-black text-xl shrink-0">🦸 ' + extraTargetWord + '</div>' +
+                    '<input type="text" id="extraTypingInput" autocomplete="off" spellcheck="false" placeholder="Gõ từ năng lượng giúp Siêu Nhân..." class="flex-1 px-5 py-3.5 rounded-2xl border-4 border-amber-400 bg-slate-950 text-amber-300 font-mono font-black text-2xl sm:text-3xl text-center uppercase focus:outline-none">' +
+                '</div>';
+        }
+
+        function renderLanternSceneHtml(extraProg, extraScore, extraTargetWord, theme) {
+            var pool = theme.prompts;
+            var pct = Math.min(100, Math.round((extraProg / pool.length) * 100));
+            var lanterns = '';
+            for (var i = 0; i < 6; i++) {
+                var lit = i < (extraProg % 7);
+                lanterns += '<div class="flex flex-col items-center lantern-sway" style="animation-delay:' + (i * 0.35) + 's">' +
+                    '<span class="text-4xl sm:text-5xl ' + (lit ? 'drop-shadow-[0_0_14px_rgba(251,191,36,0.95)]' : 'opacity-40 grayscale') + '">🏮</span>' +
+                    '<span class="text-[10px] font-black mt-1 ' + (lit ? 'text-amber-300' : 'text-white/50') + '">' + (lit ? 'SÁNG' : 'TẮT') + '</span>' +
+                '</div>';
+            }
+            return '' +
+                '<div class="w-full flex flex-wrap items-center justify-between gap-2 bg-white/10 border border-white/15 rounded-2xl px-4 py-2.5">' +
+                    '<div class="flex items-center gap-2 text-sm sm:text-base font-black text-amber-200"><span class="text-2xl">🏮🌕</span><span>Đêm hội trăng rằm — Gõ từ sáng tạo để thắp sáng dàn đèn lồng!</span></div>' +
+                    '<span class="text-xs font-extrabold px-3 py-1 rounded-full bg-black/30 text-amber-300">Đã thắp: ' + extraProg + '/' + pool.length + ' (' + pct + '%)</span>' +
+                '</div>' +
+                '<div class="relative w-full flex-1 min-h-[260px] rounded-3xl bg-gradient-to-b from-slate-950 via-red-950 to-amber-950 border-4 border-amber-400 overflow-hidden flex flex-col justify-between p-5">' +
+                    '<div class="flex items-center justify-around">' + lanterns + '</div>' +
+                    '<div class="text-center space-y-2 my-auto">' +
+                        '<div class="text-xs font-black text-amber-200 uppercase">🌕 Trăng rằm tỏa sáng • Từ khóa hiện tại:</div>' +
+                        '<div class="inline-flex items-center gap-3 px-8 py-3 rounded-3xl bg-amber-300 text-slate-950 font-mono font-black text-3xl sm:text-5xl shadow-2xl border-4 border-white">' +
+                            '<span>🏮</span><span>' + extraTargetWord + '</span>' +
+                        '</div>' +
+                    '</div>' +
+                '</div>' +
+                '<div class="w-full max-w-xl mx-auto">' +
+                    '<input type="text" id="extraTypingInput" autocomplete="off" spellcheck="false" placeholder="Gõ từ khóa để thắp sáng đèn lồng..." class="w-full px-5 py-3.5 rounded-2xl border-4 border-amber-400 bg-slate-950 text-amber-300 font-mono font-black text-2xl sm:text-3xl text-center uppercase focus:outline-none">' +
+                '</div>';
+        }
+
         function renderExtraStep() {
             var key = window._currentExtraKey || 'typing:morse';
             var arena = document.getElementById('extraLabArena');
+            var theme = EXTRA_THEMES[key] || EXTRA_THEMES['typing:vocab'];
             document.getElementById('extraLabProg').textContent = extraProg;
             document.getElementById('extraLabScore').textContent = extraScore;
+
+            arena.className = 'relative flex-1 min-h-[54vh] rounded-3xl bg-gradient-to-br ' + theme.bg + ' border-3 border-indigo-400 p-5 sm:p-6 flex flex-col items-center justify-between text-white overflow-hidden select-none';
+
             if (extraProg >= 12) {
                 isItLabGameCompleted = true; SoundFX.win(); launchFireworks();
                 var stars = (key.indexOf('champ') !== -1 || key.indexOf('master') !== -1) ? 15 : 10;
                 var title = (IT_LAB_CATALOG[key] && IT_LAB_CATALOG[key].title) || key;
                 recordItLabResult(title, extraScore + 60, stars, 12, 30);
-                arena.innerHTML = '<div class="text-center space-y-3"><div class="text-6xl">🏆</div><h4 class="text-3xl font-black text-amber-300">Hoàn Thành Xuất Sắc (+' + stars + ' ⭐)!</h4></div>';
+                arena.innerHTML = '<div class="my-auto text-center space-y-4 animate-pop">' +
+                    '<div class="text-7xl">' + theme.hero + '</div>' +
+                    '<h4 class="text-3xl sm:text-4xl font-black text-amber-300">Hoàn Thành Xuất Sắc (+' + stars + ' ⭐)!</h4>' +
+                    '<p class="text-sm sm:text-base text-slate-200 font-bold">Em đã chinh phục trọn vẹn 12/12 thử thách của trò chơi này!</p>' +
+                '</div>';
+                return;
+            }
+
+            if (key === 'typing:honey') {
+                extraTargetWord = theme.prompts[extraProg % theme.prompts.length];
+                arena.innerHTML = renderBeeFlySceneHtml(extraProg, extraScore, extraTargetWord, theme);
+                var bInp = document.getElementById('extraTypingInput');
+                if (bInp) {
+                    bInp.focus();
+                    bInp.oninput = function() {
+                        if ((bInp.value || '').trim().toUpperCase() === extraTargetWord.toUpperCase()) {
+                            SoundFX.correct(); extraProg++; extraScore += 15; renderExtraStep();
+                        }
+                    };
+                }
+                return;
+            }
+            if (key === 'typing:hero') {
+                extraTargetWord = theme.prompts[extraProg % theme.prompts.length];
+                arena.innerHTML = renderHeroRunSceneHtml(extraProg, extraScore, extraTargetWord, theme);
+                var hInp = document.getElementById('extraTypingInput');
+                if (hInp) {
+                    hInp.focus();
+                    hInp.oninput = function() {
+                        if ((hInp.value || '').trim().toUpperCase() === extraTargetWord.toUpperCase()) {
+                            SoundFX.correct(); extraProg++; extraScore += 15; renderExtraStep();
+                        }
+                    };
+                }
+                return;
+            }
+            if (key === 'typing:lantern') {
+                extraTargetWord = theme.prompts[extraProg % theme.prompts.length];
+                arena.innerHTML = renderLanternSceneHtml(extraProg, extraScore, extraTargetWord, theme);
+                var lInp = document.getElementById('extraTypingInput');
+                if (lInp) {
+                    lInp.focus();
+                    lInp.oninput = function() {
+                        if ((lInp.value || '').trim().toUpperCase() === extraTargetWord.toUpperCase()) {
+                            SoundFX.correct(); extraProg++; extraScore += 15; renderExtraStep();
+                        }
+                    };
+                }
+                return;
+            }
+            if (key === 'typing:train') {
+                extraTargetWord = theme.prompts[extraProg % theme.prompts.length];
+                arena.innerHTML = renderTrainSceneHtml(extraProg, extraScore, extraTargetWord, theme);
+                var tInp = document.getElementById('extraTypingInput');
+                if (tInp) {
+                    tInp.focus();
+                    tInp.oninput = function() {
+                        if ((tInp.value || '').trim().toUpperCase() === extraTargetWord.toUpperCase()) {
+                            SoundFX.correct(); extraProg++; extraScore += 15; renderExtraStep();
+                        }
+                    };
+                }
                 return;
             }
             if (key.indexOf('typing:') === 0) {
-                var pool = EXTRA_PROMPTS[key] || EXTRA_PROMPTS['typing:vocab'];
+                var pool = theme.prompts;
                 extraTargetWord = pool[extraProg % pool.length];
-                arena.innerHTML = '<div class="text-center space-y-5 w-full max-w-xl">' +
-                    '<div class="text-sm font-bold text-cyan-300 uppercase">Gõ chính xác chuỗi ký tự (phù hợp lớp 2–3):</div>' +
-                    '<div class="px-8 py-4 rounded-3xl bg-white text-slate-950 font-mono font-black text-4xl sm:text-5xl tracking-widest shadow-xl">' + extraTargetWord + '</div>' +
-                    '<input type="text" id="extraTypingInput" autocomplete="off" spellcheck="false" class="w-full px-5 py-4 rounded-2xl border-4 border-amber-400 bg-slate-900 text-amber-300 font-mono font-black text-2xl sm:text-3xl text-center uppercase focus:outline-none">' +
-                '</div>';
+                var pct = Math.round((extraProg / pool.length) * 100);
+                var diffLabel = extraProg < 4 ? '⭐ Cấp Dễ' : (extraProg < 8 ? '⭐⭐ Cấp Vừa' : '⭐⭐⭐ Cấp Khó');
+                var nextIcon = theme.sceneIcons[extraProg % theme.sceneIcons.length];
+                var styleIndex = extraProg % 5;
+
+                var stageRowHtml = '';
+                for (var s = 0; s < pool.length; s++) {
+                    var ic = theme.sceneIcons[s % theme.sceneIcons.length];
+                    var done = s < extraProg;
+                    var curr = s === extraProg;
+                    var cardCls = done
+                        ? 'bg-emerald-400/90 text-slate-950 border-emerald-200 scale-95'
+                        : (curr ? 'bg-amber-300 text-slate-950 border-white ring-2 ring-yellow-200 scale-105 z-10' : 'bg-white/15 text-white/75 border-white/25');
+                    stageRowHtml += '<div class="px-2 py-1 rounded-xl border-2 text-center transition min-w-[48px] ' + cardCls + '">' +
+                        '<div class="text-xs sm:text-sm">' + (done ? '✅' : ic) + '</div>' +
+                        '<div class="text-[9px] font-black uppercase">' + (s + 1) + '</div>' +
+                    '</div>';
+                }
+
+                var wordStageHtml = '';
+                if (styleIndex === 0) {
+                    // Kiểu 1: Băng chuyền chữ chạy chậm ngang qua khung
+                    wordStageHtml =
+                        '<div class="relative w-full flex-1 min-h-[210px] rounded-3xl bg-black/25 border-2 border-white/20 flex flex-col items-center justify-center p-5 gap-3 overflow-hidden">' +
+                            '<div class="text-xs font-black uppercase tracking-wider text-cyan-200">🚄 Băng chuyền chữ chạy chậm</div>' +
+                            '<div class="w-full overflow-hidden py-3">' +
+                                '<div class="slow-marquee-word inline-flex items-center gap-3 px-8 py-3.5 rounded-3xl bg-white text-slate-950 font-mono font-black text-3xl sm:text-5xl tracking-widest shadow-2xl border-4 border-amber-300">' +
+                                    '<span>' + nextIcon + '</span><span>' + extraTargetWord + '</span>' +
+                                '</div>' +
+                            '</div>' +
+                        '</div>';
+                } else if (styleIndex === 1) {
+                    // Kiểu 2: Thẻ chữ lượn sóng chậm kèm từng ô ký tự tách rời
+                    var chars = extraTargetWord.split('');
+                    var tiles = chars.map(function(ch) {
+                        return '<span class="w-12 h-14 sm:w-14 sm:h-16 rounded-2xl bg-amber-300 text-slate-950 border-3 border-white font-mono font-black text-2xl sm:text-4xl flex items-center justify-center shadow-lg">' + ch + '</span>';
+                    }).join('');
+                    wordStageHtml =
+                        '<div class="relative w-full flex-1 min-h-[210px] rounded-3xl bg-black/25 border-2 border-white/20 flex flex-col items-center justify-center p-5 gap-3 overflow-hidden">' +
+                            '<div class="text-xs font-black uppercase tracking-wider text-amber-200">🌊 Chữ lượn sóng chậm • Ghép từng ô ký tự</div>' +
+                            '<div class="slow-wave-badge flex items-center gap-2 sm:gap-2.5">' +
+                                '<span class="text-4xl sm:text-5xl mr-1">' + nextIcon + '</span>' + tiles +
+                            '</div>' +
+                        '</div>';
+                } else if (styleIndex === 2) {
+                    // Kiểu 3: Khung phát sáng trôi quỹ đạo chậm (có gợi ý độ dài)
+                    wordStageHtml =
+                        '<div class="relative w-full flex-1 min-h-[210px] rounded-3xl bg-black/25 border-2 border-white/20 flex flex-col items-center justify-center p-5 gap-3 overflow-hidden">' +
+                            '<div class="text-xs font-black uppercase tracking-wider text-emerald-200">🪐 Quỹ đạo chậm • ' + extraTargetWord.length + ' ký tự</div>' +
+                            '<div class="slow-orbit-badge inline-flex items-center gap-3 px-8 py-4 rounded-full bg-gradient-to-r from-amber-300 via-yellow-200 to-emerald-200 text-slate-950 font-mono font-black text-3xl sm:text-5xl tracking-widest shadow-2xl border-4 border-white">' +
+                                '<span>' + nextIcon + '</span><span>' + extraTargetWord + '</span>' +
+                            '</div>' +
+                        '</div>';
+                } else if (styleIndex === 3) {
+                    // Kiểu 4: Bảng hiệu phát sáng nổi chậm + thanh tiến độ
+                    wordStageHtml =
+                        '<div class="relative w-full flex-1 min-h-[210px] rounded-3xl bg-black/25 border-2 border-white/20 flex flex-col items-center justify-center p-5 gap-4 overflow-hidden">' +
+                            '<div class="text-6xl sm:text-7xl drop-shadow-xl">' + nextIcon + '</div>' +
+                            '<div class="slow-pulse-card inline-flex items-center gap-3 px-8 py-3.5 rounded-2xl bg-slate-950/90 text-amber-300 font-mono font-black text-3xl sm:text-5xl tracking-widest border-4 border-amber-400">' +
+                                '<span>' + extraTargetWord + '</span>' +
+                            '</div>' +
+                            '<div class="w-full max-w-md h-3 bg-white/15 rounded-full overflow-hidden">' +
+                                '<div class="h-full bg-gradient-to-r from-amber-400 via-emerald-400 to-cyan-400 transition-all duration-300" style="width:' + pct + '%"></div>' +
+                            '</div>' +
+                        '</div>';
+                } else {
+                    // Kiểu 5: Thẻ vé / nhãn chữ nghiêng nhẹ di chuyển chậm
+                    wordStageHtml =
+                        '<div class="relative w-full flex-1 min-h-[210px] rounded-3xl bg-black/25 border-2 border-white/20 flex flex-col items-center justify-center p-5 gap-3 overflow-hidden">' +
+                            '<div class="text-xs font-black uppercase tracking-wider text-rose-200">🎫 Thẻ từ khóa di chuyển chậm</div>' +
+                            '<div class="slow-wave-badge inline-flex items-center gap-3 px-7 py-4 rounded-3xl bg-white text-slate-950 font-mono font-black text-3xl sm:text-5xl tracking-widest shadow-2xl border-l-8 border-r-8 border-amber-400">' +
+                                '<span class="text-3xl">' + nextIcon + '</span><span>' + extraTargetWord + '</span>' +
+                            '</div>' +
+                        '</div>';
+                }
+
+                arena.innerHTML =
+                    '<div class="w-full flex flex-wrap items-center justify-between gap-2 bg-white/10 border border-white/15 rounded-2xl px-4 py-2.5">' +
+                        '<div class="flex items-center gap-2 text-sm sm:text-base font-black text-amber-200"><span class="text-2xl">' + theme.hero + '</span><span>' + theme.banner + '</span></div>' +
+                        '<div class="flex items-center gap-2">' +
+                            '<span class="text-xs font-black px-2.5 py-1 rounded-full bg-amber-400 text-slate-950">' + diffLabel + '</span>' +
+                            '<span class="text-xs font-extrabold px-3 py-1 rounded-full bg-black/30 text-cyan-200">' + theme.actionText + ': ' + extraProg + '/' + pool.length + ' ' + theme.unit + '</span>' +
+                        '</div>' +
+                    '</div>' +
+                    '<div class="w-full flex flex-wrap items-center justify-center gap-1.5 my-1">' + stageRowHtml + '</div>' +
+                    wordStageHtml +
+                    '<div class="w-full max-w-xl mx-auto">' +
+                        '<input type="text" id="extraTypingInput" autocomplete="off" spellcheck="false" placeholder="Gõ chính xác từ khóa (' + diffLabel + ')..." class="w-full px-5 py-4 rounded-2xl border-4 border-amber-400 bg-slate-950 text-amber-300 font-mono font-black text-2xl sm:text-3xl text-center uppercase focus:outline-none">' +
+                    '</div>';
+
                 var inp = document.getElementById('extraTypingInput');
                 inp.focus();
                 inp.oninput = function() {
@@ -4610,15 +5215,107 @@
                         SoundFX.correct(); extraProg++; extraScore += 15; renderExtraStep();
                     }
                 };
-            } else {
-                var icons = ['⭐', '🔮', '🎁', '🌻', '🫧', '🏴‍☠️', '🧩', '🎖️', '🍭', '🖱️'];
-                var ic = icons[extraProg % icons.length];
-                var leftPct = 15 + Math.floor(Math.random() * 70);
-                var topPct = 20 + Math.floor(Math.random() * 60);
-                arena.innerHTML = '<div class="text-xs sm:text-sm font-bold text-amber-200 absolute top-4">Nhấp chuột trúng mục tiêu để ghi điểm thời gian thực!</div>' +
-                    '<button type="button" id="extraMouseTargetBtn" style="left:' + leftPct + '%;top:' + topPct + '%;" class="absolute -translate-x-1/2 -translate-y-1/2 w-24 h-24 rounded-full bg-white text-5xl shadow-2xl border-4 border-amber-400 hover:scale-110 transition cursor-pointer">' + ic + '</button>';
-                document.getElementById('extraMouseTargetBtn').onclick = function() {
-                    SoundFX.correct(); extraProg++; extraScore += 15; renderExtraStep();
+                return;
+            }
+
+            // === CHẾ ĐỘ LUYỆN CHUỘT ĐA DẠNG THEO TỪNG TỰA GAME ===
+            var headerBar =
+                '<div class="w-full flex flex-wrap items-center justify-between gap-2 bg-white/10 border border-white/15 rounded-2xl px-4 py-2.5 z-10">' +
+                    '<div class="flex items-center gap-2 text-sm sm:text-base font-black text-amber-200"><span class="text-2xl">' + theme.hero + '</span><span>' + theme.banner + '</span></div>' +
+                    '<span class="text-xs font-extrabold px-3 py-1 rounded-full bg-black/30 text-emerald-300">Đã đạt: ' + extraProg + '/12</span>' +
+                '</div>';
+
+            if (theme.mode === 'match_sample') {
+                var poolIcons = theme.pairPool;
+                var targetIcon = poolIcons[extraProg % poolIcons.length];
+                var choices = [targetIcon];
+                while (choices.length < 6) {
+                    var cand = poolIcons[Math.floor(Math.random() * poolIcons.length)];
+                    if (choices.indexOf(cand) === -1) choices.push(cand);
+                }
+                choices.sort(function() { return Math.random() - 0.5; });
+                var gridHtml = choices.map(function(ic) {
+                    return '<button type="button" data-ic="' + ic + '" class="pair-pick-btn h-20 sm:h-24 rounded-2xl bg-white hover:bg-amber-100 text-4xl sm:text-5xl shadow-lg border-4 border-purple-300 hover:scale-105 transition cursor-pointer">' + ic + '</button>';
+                }).join('');
+                arena.innerHTML = headerBar +
+                    '<div class="my-auto text-center space-y-5 w-full max-w-xl">' +
+                        '<div class="space-y-1">' +
+                            '<div class="text-xs font-bold uppercase tracking-wider text-purple-200">Biểu tượng mẫu cần tìm:</div>' +
+                            '<div class="inline-flex items-center justify-center w-24 h-24 rounded-3xl bg-amber-300 text-6xl shadow-2xl border-4 border-white">' + targetIcon + '</div>' +
+                        '</div>' +
+                        '<div class="grid grid-cols-3 gap-3 sm:gap-4">' + gridHtml + '</div>' +
+                    '</div>';
+                arena.querySelectorAll('.pair-pick-btn').forEach(function(btn) {
+                    btn.onclick = function() {
+                        if (btn.getAttribute('data-ic') === targetIcon) {
+                            SoundFX.correct(); extraProg++; extraScore += 15; renderExtraStep();
+                        } else {
+                            SoundFX.wrong();
+                            showToast('Chưa giống biểu tượng mẫu rồi, em chọn lại nhé!', '🧩');
+                        }
+                    };
+                });
+                return;
+            }
+
+            if (theme.mode === 'bloom' || theme.mode === 'grid_pick') {
+                var cellsHtml = '';
+                var activeSlot = Math.floor(Math.random() * 12);
+                for (var c = 0; c < 12; c++) {
+                    var isDone = c < extraProg;
+                    var isTarget = c === activeSlot;
+                    if (isTarget) {
+                        cellsHtml += '<button type="button" id="gridTargetSlot" class="h-20 sm:h-24 rounded-2xl bg-amber-300 hover:bg-amber-200 text-slate-950 border-4 border-white shadow-xl flex flex-col items-center justify-center animate-bounce cursor-pointer">' +
+                            '<span class="text-3xl sm:text-4xl">' + theme.targetIcon + '</span>' +
+                            '<span class="text-[11px] font-black">' + theme.targetLabel + '</span>' +
+                        '</button>';
+                    } else if (isDone) {
+                        cellsHtml += '<div class="h-20 sm:h-24 rounded-2xl bg-emerald-500/30 border-2 border-emerald-400/50 flex items-center justify-center text-3xl sm:text-4xl">' + (theme.bloomIcon || theme.openIcon || theme.collectIcon) + '</div>';
+                    } else {
+                        cellsHtml += '<div class="h-20 sm:h-24 rounded-2xl bg-white/10 border-2 border-white/15 flex items-center justify-center text-2xl opacity-40">•</div>';
+                    }
+                }
+                arena.innerHTML = headerBar +
+                    '<div class="my-auto w-full max-w-2xl grid grid-cols-4 gap-3 sm:gap-4">' + cellsHtml + '</div>';
+                var slotBtn = document.getElementById('gridTargetSlot');
+                if (slotBtn) {
+                    slotBtn.onclick = function() {
+                        SoundFX.correct(); extraProg++; extraScore += 15; renderExtraStep();
+                    };
+                }
+                return;
+            }
+
+            // Chế độ moving hoặc avoid_decoy: mục tiêu di chuyển + mồi bẫy (nếu có)
+            var leftPct = 16 + Math.floor(Math.random() * 68);
+            var topPct = 24 + Math.floor(Math.random() * 54);
+            var decoyHtml = '';
+            if (theme.mode === 'avoid_decoy' && Array.isArray(theme.decoyIcons)) {
+                var dLeft = leftPct > 50 ? (15 + Math.floor(Math.random() * 25)) : (60 + Math.floor(Math.random() * 25));
+                var dTop = 26 + Math.floor(Math.random() * 50);
+                var dIcon = theme.decoyIcons[extraProg % theme.decoyIcons.length];
+                decoyHtml = '<button type="button" id="extraDecoyBtn" style="left:' + dLeft + '%;top:' + dTop + '%;" class="absolute -translate-x-1/2 -translate-y-1/2 w-20 h-20 rounded-full bg-rose-100 text-4xl shadow-xl border-4 border-rose-400 hover:scale-105 transition cursor-pointer">' + dIcon + '</button>';
+            }
+
+            arena.innerHTML = headerBar +
+                '<div class="relative flex-1 w-full">' +
+                    decoyHtml +
+                    '<button type="button" id="extraMouseTargetBtn" style="left:' + leftPct + '%;top:' + topPct + '%;" class="absolute -translate-x-1/2 -translate-y-1/2 px-5 py-3 rounded-3xl bg-white text-slate-950 shadow-2xl border-4 border-amber-400 hover:scale-110 transition cursor-pointer flex flex-col items-center">' +
+                        '<span class="text-4xl sm:text-5xl">' + theme.targetIcon + '</span>' +
+                        '<span class="text-xs font-black text-blue-700 mt-0.5">' + theme.targetLabel + '</span>' +
+                    '</button>' +
+                '</div>';
+
+            document.getElementById('extraMouseTargetBtn').onclick = function() {
+                SoundFX.correct(); extraProg++; extraScore += 15; renderExtraStep();
+            };
+            var decoyBtn = document.getElementById('extraDecoyBtn');
+            if (decoyBtn) {
+                decoyBtn.onclick = function() {
+                    SoundFX.wrong();
+                    extraScore = Math.max(0, extraScore - 5);
+                    document.getElementById('extraLabScore').textContent = extraScore;
+                    showToast('Nhấp nhầm biểu tượng bẫy rồi (-5 điểm)!', '⚠️');
                 };
             }
         }
