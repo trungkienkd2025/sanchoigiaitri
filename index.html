@@ -6134,9 +6134,7 @@ function updateLiveClock() {
             try { populateClassSelector(); } catch (e) { console.error(e); }
             try { syncHeaderStats(); } catch (e) { console.error(e); }
             try {
-                if (!studentInfo.name) {
-                    openOnboardingModal();
-                }
+                openOnboardingModal();
             } catch (e) { console.error(e); }
             try { setupGlobalDelegation(); } catch (e) { console.error(e); }
             try {
