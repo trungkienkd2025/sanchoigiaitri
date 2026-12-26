@@ -89,6 +89,23 @@
         .animate-pop { animation: popIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
         .custom-scroll::-webkit-scrollbar { width: 7px; height: 7px; }
         .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+        @keyframes haloBorderGlow {
+            0%, 100% {
+                border-color: rgba(56, 189, 248, 0.85);
+                box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.55), 0 0 10px rgba(14, 165, 233, 0.35);
+            }
+            50% {
+                border-color: rgba(251, 191, 36, 0.95);
+                box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.65), 0 0 15px rgba(56, 189, 248, 0.55);
+            }
+        }
+        .contact-halo-btn {
+            position: relative;
+            border: 2px solid rgba(56, 189, 248, 0.85);
+            animation: haloBorderGlow 1.8s ease-in-out infinite;
+            text-shadow: 0 1px 2px rgba(15, 23, 42, 0.45);
+        }
+
     </style>
 </head>
 <body class="text-slate-800 antialiased selection:bg-blue-200 selection:text-blue-900">
@@ -109,17 +126,21 @@
                 <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-blue-600 via-indigo-600 to-violet-600 text-white flex items-center justify-center text-xl shadow-md">🎮</div>
                 <div>
                     <div class="font-black text-sm sm:text-base text-slate-900 tracking-tight leading-tight">Sân Chơi Giải Trí Cho Học Sinh</div>
-                    <div id="headerSubtitleCount" class="text-[11px] font-bold text-blue-700">Thầy Trần Trung Kiên • Hệ thống 34 trò chơi kiến thức &amp; 20 trò thực hành Tin học</div>
+                    <div id="headerSubtitleCount" class="text-[11px] font-bold text-blue-700">Thầy Trần Trung Kiên • Hệ thống 34 trò chơi kiến thức &amp; 40 trò thực hành Tin học</div>
                 </div>
             </div>
 
+                <div id="liveClockBadge" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-sky-50 border-2 border-sky-300 text-blue-900 font-black text-xs tabular-nums shrink-0 shadow-2xs">
+                    <span>🕒</span>
+                    <span id="liveClockText">--:--:-- • --/--/----</span>
+                </div>
             <nav class="flex flex-wrap items-center gap-1.5 sm:gap-2">
                 <button type="button" onclick="openItLabHub('typing')" class="px-3 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-extrabold text-xs shadow-xs transition cursor-pointer flex items-center gap-1.5">
                     <span>💻</span><span>Luyện Gõ &amp; Chuột</span>
                 </button>
-                <button type="button" onclick="openWheelModal()" class="px-3 py-2 rounded-xl bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-extrabold text-xs shadow-xs transition cursor-pointer flex items-center gap-1">
-                    <span>🎡</span><span>Vòng quay</span>
-                </button>
+                <a href="https://vuihoctinhoc.vercel.app" target="_blank" rel="noopener noreferrer" onclick="return openAdvancedPortalWithContext(event)" class="px-3 py-2 rounded-xl bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-extrabold text-xs shadow-xs transition cursor-pointer flex items-center gap-1">
+                    <span>🚀</span><span>Trò chơi nâng cao</span>
+                </a>
                 <button type="button" onclick="openAvatarModal()" class="px-3 py-2 rounded-xl bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 text-white font-extrabold text-xs shadow-xs transition cursor-pointer flex items-center gap-1">
                     <span>🦸</span><span>Kho Avatar</span>
                 </button>
@@ -131,6 +152,9 @@
                 </button>
                 <button type="button" onclick="openAdminModal()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-amber-300 font-extrabold text-xs shadow-xs transition cursor-pointer flex items-center gap-1">
                     <span>⚙️</span><span>Quản trị</span>
+                </button>
+                <button type="button" onclick="openContactModal()" class="contact-halo-btn px-3.5 py-2 rounded-xl bg-gradient-to-r from-sky-700 to-blue-700 hover:from-sky-600 hover:to-blue-600 text-white font-extrabold text-xs transition cursor-pointer flex items-center gap-1.5">
+                    <span>📩</span><span>Liên hệ viết phần mềm giáo dục</span>
                 </button>
             </nav>
         </div>
@@ -158,7 +182,7 @@
                             Góc Học Tập &amp; Trò Chơi Trí Tuệ - Sân Chơi Giải Trí Cho Học Sinh
                         </h1>
                         <p id="bannerSubtitleCount" class="text-xs sm:text-sm text-blue-100 font-semibold mt-1">
-                            Thầy Trần Trung Kiên • Hệ thống 34 trò chơi kiến thức &amp; 20 trò thực hành Tin học
+                            Thầy Trần Trung Kiên • Hệ thống 34 trò chơi kiến thức &amp; 40 trò thực hành Tin học
                         </p>
                     </div>
                 </div>
@@ -171,6 +195,13 @@
                             <div id="heroTotalStars" class="text-lg sm:text-xl font-black leading-none">0</div>
                         </div>
                     </button>
+                    <button type="button" onclick="openOnboardingModal()" title="Đổi thông tin học sinh" class="px-3.5 py-2.5 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/25 text-white shadow-xs flex items-center gap-2 transition cursor-pointer">
+                        <span class="text-lg">🎓</span>
+                        <div class="text-left">
+                            <div class="text-[10px] font-extrabold uppercase tracking-wider text-blue-200">Học sinh</div>
+                            <div id="heroStudentNameLabel" class="text-xs sm:text-sm font-black leading-tight max-w-[140px] truncate">Nhập tên</div>
+                        </div>
+                    </button>
                     <div class="px-4 py-2.5 rounded-2xl bg-white/15 border border-white/25 text-white flex items-center gap-2.5">
                         <span class="text-2xl">🎯</span>
                         <div>
@@ -181,6 +212,13 @@
                     <div id="firebaseStatusBadge" class="px-3.5 py-2.5 rounded-2xl bg-slate-950/35 border border-white/15 text-xs font-bold text-emerald-200 flex items-center gap-1.5">
                         <span class="w-2 h-2 rounded-full bg-amber-400"></span>
                         <span>Lưu cục bộ</span>
+                    </div>
+                    <div id="bannerClockBadge" class="px-3.5 py-2.5 rounded-2xl bg-white/15 border border-white/30 text-white flex items-center gap-2 shadow-xs">
+                        <span class="text-xl">🕒</span>
+                        <div class="text-left">
+                            <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-200">Thời gian thực</div>
+                            <div id="bannerClockText" class="text-xs sm:text-sm font-black leading-tight tabular-nums">--:--:-- • --/--/----</div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -280,29 +318,42 @@
     </div>
 
     <!-- ========================================================================= -->
-    <!-- MODAL B: NHẬP HỌ TÊN HỌC SINH (Z-85)                                      -->
+    <!-- MODAL B: THÔNG TIN HỌC SINH VÀO HỌC (GIỐNG VUIHOCTINHOC — Z-85)         -->
     <!-- ========================================================================= -->
     <div id="studentModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-xs z-[85] hidden items-center justify-center p-4">
-        <form onsubmit="submitStudentAndLaunch(event)" class="bg-white w-full max-w-md rounded-3xl shadow-2xl border-2 border-blue-500 overflow-hidden animate-pop">
-            <div class="bg-gradient-to-r from-blue-600 to-indigo-700 text-white px-5 py-4 flex items-center justify-between">
+        <form onsubmit="submitStudentAndLaunch(event)" class="bg-white w-full max-w-lg rounded-3xl shadow-2xl border-2 border-blue-500 overflow-hidden animate-pop">
+            <div class="bg-gradient-to-r from-blue-600 to-sky-500 text-white px-5 py-4 flex items-center justify-between gap-2">
                 <div>
-                    <h3 class="font-black text-base sm:text-lg">🎓 Nhập Tên Học Sinh</h3>
-                    <p id="studentModalGameLabel" class="text-xs text-blue-100 font-bold truncate">Sẵn sàng chinh phục thử thách!</p>
+                    <h3 class="font-black text-lg sm:text-xl flex items-center gap-2"><span>🎓</span><span>Thông Tin Học Sinh Vào Học</span></h3>
+                    <p id="studentModalGameLabel" class="text-xs text-blue-50 font-bold mt-0.5">Nhập đầy đủ Họ tên, Tuổi, Nơi ở để hiển thị trên Giấy khen &amp; cộng dồn điểm!</p>
                 </div>
-                <button type="button" onclick="closeStudentModal()" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center font-bold cursor-pointer">✕</button>
+                <button type="button" id="btnCloseStudentModal" onclick="closeStudentModal()" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center font-bold cursor-pointer shrink-0">✕</button>
             </div>
 
-            <div class="p-5 sm:p-6 space-y-4">
+            <div class="p-5 sm:p-6 space-y-3.5">
                 <div>
-                    <label for="inputStudentName" class="block text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-1.5">Họ và tên của em *</label>
-                    <input type="text" id="inputStudentName" required placeholder="Ví dụ: Nguyễn Minh Anh" class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-blue-600 font-bold text-sm sm:text-base focus:outline-none">
+                    <label for="inputStudentName" class="block text-xs sm:text-sm font-black text-slate-800 mb-1">Họ và tên học sinh *</label>
+                    <input type="text" id="inputStudentName" required placeholder="Ví dụ: Nguyễn Minh Anh" class="w-full px-4 py-2.5 rounded-2xl border-2 border-blue-500 focus:border-blue-700 font-bold text-sm sm:text-base focus:outline-none">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="inputStudentAge" class="block text-xs sm:text-sm font-black text-slate-800 mb-1">Tuổi (không bắt buộc)</label>
+                        <input type="text" id="inputStudentAge" placeholder="Ví dụ: 8 (có thể bỏ trống)" class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-slate-200 focus:border-blue-500 font-semibold text-xs sm:text-sm focus:outline-none">
+                    </div>
+                    <div>
+                        <label for="inputStudentAddress" class="block text-xs sm:text-sm font-black text-slate-800 mb-1">Nơi ở / Địa chỉ (không bắt buộc)</label>
+                        <input type="text" id="inputStudentAddress" placeholder="Ví dụ: Phường Bạc Liêu, Cà Mau" class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-slate-200 focus:border-blue-500 font-semibold text-xs sm:text-sm focus:outline-none">
+                    </div>
+                </div>
+                <div class="p-3 rounded-2xl bg-sky-50 border border-sky-200 text-xs font-bold text-sky-900 flex items-start gap-2">
+                    <span class="shrink-0">ℹ️</span>
+                    <span>Nếu nhập đúng họ tên đã từng chơi, điểm tích lũy cũ sẽ được giữ nguyên và cộng dồn.</span>
                 </div>
                 <div id="recentStudentChipsWrap" class="hidden space-y-1.5">
-                    <div class="text-[11px] font-extrabold text-slate-500">Bấm chọn nhanh tên đã chơi trên máy:</div>
                     <div id="recentStudentChips" class="flex flex-wrap gap-1.5"></div>
                 </div>
                 <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-600 hover:to-green-700 text-white font-black text-sm sm:text-base shadow-lg transition cursor-pointer">
-                    🚀 Vào Chơi Toàn Màn Hình Ngay
+                    VÀO MÀN HÌNH CÁC GAME ▶
                 </button>
             </div>
         </form>
@@ -415,14 +466,27 @@
                         <button type="button" onclick="openCertificateModal()" class="mt-2.5 px-6 py-2.5 bg-gradient-to-r from-rose-600 to-amber-600 text-white font-black text-sm sm:text-base rounded-xl shadow-md cursor-pointer">🏅 Mở &amp; Tải Giấy Khen Điện Tử PNG</button>
                     </div>
                     <div id="wheelReadyBanner" class="hidden bg-gradient-to-r from-pink-50 via-rose-50 to-amber-50 border-2 border-pink-400 rounded-2xl p-4 max-w-lg mx-auto w-full mb-5">
-                        <div class="text-sm sm:text-base font-black text-pink-800 mb-1">🎡 EM ĐÃ ĐỦ ĐIỀU KIỆN QUAY VÒNG QUAY MAY MẮN!</div>
-                        <p class="text-xs font-bold text-slate-700 mb-2.5">Em đã hoàn thành trò chơi hôm nay và có 1 lượt quay nhận thêm +2 đến +20 ⭐.</p>
-                        <button type="button" onclick="closeGameModal(); openWheelModal();" class="px-5 py-2.5 bg-gradient-to-r from-pink-600 to-rose-600 hover:from-pink-700 hover:to-rose-700 text-white font-black text-xs sm:text-sm rounded-xl shadow-md cursor-pointer">🎡 Vào Vòng Quay May Mắn Ngay</button>
+                        <div class="text-sm sm:text-base font-black text-pink-800 mb-1">🚀 KHÁM PHÁ HỆ SINH THÁI TRÒ CHƠI NÂNG CAO!</div>
+                        <p class="text-xs font-bold text-slate-700 mb-2.5">Điểm và sao của em đã được đồng bộ lên Bảng Vàng chung của hệ sinh thái.</p>
+                        <a href="https://vuihoctinhoc.vercel.app" target="_blank" rel="noopener noreferrer" onclick="return openAdvancedPortalWithContext(event)" class="inline-block px-5 py-2.5 bg-gradient-to-r from-pink-600 to-rose-600 hover:from-pink-700 hover:to-rose-700 text-white font-black text-xs sm:text-sm rounded-xl shadow-md">🚀 Mở vuihoctinhoc.vercel.app</a>
                     </div>
                     <div class="flex flex-wrap justify-center gap-3">
                         <button type="button" onclick="openLeaderboardModal()" class="px-5 py-3 bg-amber-500 hover:bg-amber-600 text-white font-black text-sm sm:text-base rounded-2xl cursor-pointer">🏆 Bảng Xếp Hạng</button>
                         <button type="button" onclick="replayActiveGame()" class="px-5 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-black text-sm sm:text-base rounded-2xl cursor-pointer">↺ Chơi lại</button>
                         <button type="button" onclick="closeGameModal()" class="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-black text-sm sm:text-base rounded-2xl cursor-pointer">⬅️ Quay lại danh sách trò chơi</button>
+                    </div>
+
+                    <!-- TRÒ GÕ & CHUỘT MỞ RỘNG (11..20) -->
+                    <div id="extraLabGameBox" class="hidden flex-1 flex flex-col justify-between gap-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2 bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-3.5 shrink-0">
+                            <span id="extraLabTitleBar" class="text-sm sm:text-lg font-black text-indigo-950">🎮 Thử thách Tin học</span>
+                            <div class="flex items-center gap-3 text-sm sm:text-base font-black">
+                                <span class="text-emerald-700">Tiến độ: <span id="extraLabProg">0</span>/12</span>
+                                <span class="text-amber-600">Điểm: <span id="extraLabScore">0</span>đ</span>
+                                <button type="button" onclick="startExtraLabGame()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm cursor-pointer">▶ Bắt đầu lại</button>
+                            </div>
+                        </div>
+                        <div id="extraLabArena" class="relative flex-1 min-h-[54vh] rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-blue-900 border-3 border-indigo-400 p-6 flex flex-col items-center justify-center text-white overflow-hidden"></div>
                     </div>
                 </div>
             </div>
@@ -453,11 +517,11 @@
                 <!-- KHUNG 1: DANH SÁCH 20 THẺ GAME -->
                 <div id="itLabCardsView" class="flex-1 flex flex-col overflow-y-auto custom-scroll">
                     <div class="bg-slate-100 px-4 sm:px-6 pt-3 flex gap-2 border-b border-slate-200 shrink-0">
-                        <button type="button" id="labTabTyping" onclick="switchItLabTab('typing')" class="px-4 py-2.5 rounded-t-xl font-extrabold text-xs sm:text-sm bg-white text-emerald-700 border-t border-x border-slate-200 cursor-pointer">⌨️ 10 Trò Luyện Gõ Phím</button>
-                        <button type="button" id="labTabMouse" onclick="switchItLabTab('mouse')" class="px-4 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm text-slate-600 cursor-pointer">🖱️ 10 Trò Luyện Chuột</button>
+                        <button type="button" id="labTabTyping" onclick="switchItLabTab('typing')" class="px-4 py-2.5 rounded-t-xl font-extrabold text-xs sm:text-sm bg-white text-emerald-700 border-t border-x border-slate-200 cursor-pointer">⌨️ 20 Trò Luyện Gõ Phím</button>
+                        <button type="button" id="labTabMouse" onclick="switchItLabTab('mouse')" class="px-4 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm text-slate-600 cursor-pointer">🖱️ 20 Trò Luyện Chuột</button>
                     </div>
 
-                    <div id="labPaneTypingCards" class="p-4 sm:p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 max-w-7xl mx-auto w-full">
+                    <div id="labPaneTypingCards" class="p-4 sm:p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 max-w-7xl mx-auto w-full">
                         <!-- 1. Khỉ Leo Núi -->
                         <article data-action="play-game" data-game-id="lab:typing:monkey" class="game-card-3d bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-2xs flex flex-col justify-between cursor-pointer group">
                             <div>
@@ -667,6 +731,167 @@
                             </div>
                             <div class="px-4 pb-4 pt-2"><div class="w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-sky-600 text-white font-extrabold text-sm text-center">🎮 Chơi ngay</div></div>
                         </article>
+
+                        <!-- 11. Gõ Mã Morse Siêu Tốc -->
+                        <article data-action="play-game" data-game-id="lab:typing:morse" class="game-card-3d bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-2xs flex flex-col justify-between cursor-pointer group">
+                            <div>
+                                <div class="stage-3d-wrap h-36 bg-gradient-to-br from-slate-700 via-indigo-600 to-cyan-500 flex items-center justify-center gap-3 px-4">
+                                    <div class="stage-3d-floor"></div>
+                                    <span class="emblem-3d-sat text-xl float-3d-a">📡</span>
+                                    <span class="emblem-3d-main text-4xl">⚡</span>
+                                    <span class="emblem-3d-sat text-xl float-3d-b">🔢</span>
+                                </div>
+                                <div class="p-4 pb-2">
+                                    <h4 class="font-black text-base text-slate-800">11. Gõ Mã Số &amp; Ký Hiệu</h4>
+                                    <p class="text-xs text-slate-500 font-semibold mt-1">Gõ 12 chuỗi số &amp; chữ cái ngắn gọn, rèn phản xạ đều 2 tay.</p>
+                                </div>
+                            </div>
+                            <div class="px-4 pb-4 pt-2"><div class="w-full py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-600 text-white font-extrabold text-sm text-center">🎮 Chơi ngay</div></div>
+                        </article>
+                        <!-- 12. Nhịp Điệu Hàng Phím -->
+                        <article data-action="play-game" data-game-id="lab:typing:rhythm" class="game-card-3d bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-2xs flex flex-col justify-between cursor-pointer group">
+                            <div>
+                                <div class="stage-3d-wrap h-36 bg-gradient-to-br from-emerald-600 via-teal-500 to-lime-400 flex items-center justify-center gap-3 px-4">
+                                    <div class="stage-3d-floor"></div>
+                                    <span class="emblem-3d-sat text-xl float-3d-a">🥁</span>
+                                    <span class="emblem-3d-main text-4xl">🎼</span>
+                                    <span class="emblem-3d-sat text-xl float-3d-b">✨</span>
+                                </div>
+                                <div class="p-4 pb-2">
+                                    <h4 class="font-black text-base text-slate-800">12. Nhịp Điệu Hàng Phím</h4>
+                                    <p class="text-xs text-slate-500 font-semibold mt-1">Gõ 12 nhịp F-J-D-K-S-L giữ nhịp đều cho học sinh lớp 2–3.</p>
+                                </div>
+                            </div>
+                            <div class="px-4 pb-4 pt-2"><div class="w-full py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-extrabold text-sm text-center">🎮 Chơi ngay</div></div>
+                        </article>
+                        <!-- 13. Thư Viện Từ Vựng Nhanh -->
+                        <article data-action="play-game" data-game-id="lab:typing:vocab" class="game-card-3d bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-2xs flex flex-col justify-between cursor-pointer group">
+                            <div>
+                                <div class="stage-3d-wrap h-36 bg-gradient-to-br from-amber-500 via-orange-500 to-rose-500 flex items-center justify-center gap-3 px-4">
+                                    <div class="stage-3d-floor"></div>
+                                    <span class="emblem-3d-sat text-xl float-3d-a">📚</span>
+                                    <span class="emblem-3d-main text-4xl">🔤</span>
+                                    <span class="emblem-3d-sat text-xl float-3d-b">✏️</span>
+                                </div>
+                                <div class="p-4 pb-2">
+                                    <h4 class="font-black text-base text-slate-800">13. Thư Viện Từ Vựng Nhanh</h4>
+                                    <p class="text-xs text-slate-500 font-semibold mt-1">Gõ 12 từ học tập quen thuộc: HOC, BAN, SACH, TIN, MAY, SAO.</p>
+                                </div>
+                            </div>
+                            <div class="px-4 pb-4 pt-2"><div class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-rose-500 text-white font-extrabold text-sm text-center">🎮 Chơi ngay</div></div>
+                        </article>
+                        <!-- 14. Giải Mật Thư Rừng Xanh -->
+                        <article data-action="play-game" data-game-id="lab:typing:jungle" class="game-card-3d bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-2xs flex flex-col justify-between cursor-pointer group">
+                            <div>
+                                <div class="stage-3d-wrap h-36 bg-gradient-to-br from-lime-600 via-emerald-600 to-teal-500 flex items-center justify-center gap-3 px-4">
+                                    <div class="stage-3d-floor"></div>
+                                    <span class="emblem-3d-sat text-xl float-3d-a">🌿</span>
+                                    <span class="emblem-3d-main text-4xl">🦜</span>
+                                    <span class="emblem-3d-sat text-xl float-3d-b">🗺️</span>
+                                </div>
+                                <div class="p-4 pb-2">
+                                    <h4 class="font-black text-base text-slate-800">14. Giải Mật Thư Rừng Xanh</h4>
+                                    <p class="text-xs text-slate-500 font-semibold mt-1">Gõ 12 mật mã thiên nhiên để mở khóa bản đồ kho báu.</p>
+                                </div>
+                            </div>
+                            <div class="px-4 pb-4 pt-2"><div class="w-full py-2.5 rounded-xl bg-gradient-to-r from-lime-600 to-emerald-600 text-white font-extrabold text-sm text-center">🎮 Chơi ngay</div></div>
+                        </article>
+                        <!-- 15. Tàu Hỏa Chở Chữ -->
+                        <article data-action="play-game" data-game-id="lab:typing:train" class="game-card-3d bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-2xs flex flex-col justify-between cursor-pointer group">
+                            <div>
+                                <div class="stage-3d-wrap h-36 bg-gradient-to-br from-blue-600 via-indigo-600 to-violet-600 flex items-center justify-center gap-3 px-4">
+                                    <div class="stage-3d-floor"></div>
+                                    <span class="emblem-3d-sat text-xl float-3d-a">🛤️</span>
+                                    <span class="emblem-3d-main text-4xl">🚂</span>
+                                    <span class="emblem-3d-sat text-xl float-3d-b">🎫</span>
+                                </div>
+                                <div class="p-4 pb-2">
+                                    <h4 class="font-black text-base text-slate-800">15. Tàu Hỏa Chở Chữ</h4>
+                                    <p class="text-xs text-slate-500 font-semibold mt-1">Gõ 12 toa chữ đưa đoàn tàu về ga an toàn.</p>
+                                </div>
+                            </div>
+                            <div class="px-4 pb-4 pt-2"><div class="w-full py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-extrabold text-sm text-center">🎮 Chơi ngay</div></div>
+                        </article>
+                        <!-- 16. Siêu Nhân Gõ Chữ -->
+                        <article data-action="play-game" data-game-id="lab:typing:hero" class="game-card-3d bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-2xs flex flex-col justify-between cursor-pointer group">
+                            <div>
+                                <div class="stage-3d-wrap h-36 bg-gradient-to-br from-rose-600 via-pink-600 to-purple-600 flex items-center justify-center gap-3 px-4">
+                                    <div class="stage-3d-floor"></div>
+                                    <span class="emblem-3d-sat text-xl float-3d-a">🛡️</span>
+                                    <span class="emblem-3d-main text-4xl">🦸</span>
+                                    <span class="emblem-3d-sat text-xl float-3d-b">⭐</span>
+                                </div>
+                                <div class="p-4 pb-2">
+                                    <h4 class="font-black text-base text-slate-800">16. Siêu Nhân Gõ Chữ</h4>
+                                    <p class="text-xs text-slate-500 font-semibold mt-1">Gõ 12 từ năng lượng giúp Siêu Nhân bảo vệ thành phố.</p>
+                                </div>
+                            </div>
+                            <div class="px-4 pb-4 pt-2"><div class="w-full py-2.5 rounded-xl bg-gradient-to-r from-rose-600 to-purple-600 text-white font-extrabold text-sm text-center">🎮 Chơi ngay</div></div>
+                        </article>
+                        <!-- 17. Ong Chăm Gõ Mật -->
+                        <article data-action="play-game" data-game-id="lab:typing:honey" class="game-card-3d bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-2xs flex flex-col justify-between cursor-pointer group">
+                            <div>
+                                <div class="stage-3d-wrap h-36 bg-gradient-to-br from-yellow-500 via-amber-500 to-orange-500 flex items-center justify-center gap-3 px-4">
+                                    <div class="stage-3d-floor"></div>
+                                    <span class="emblem-3d-sat text-xl float-3d-a">🌼</span>
+                                    <span class="emblem-3d-main text-4xl">🐝</span>
+                                    <span class="emblem-3d-sat text-xl float-3d-b">🍯</span>
+                                </div>
+                                <div class="p-4 pb-2">
+                                    <h4 class="font-black text-base text-slate-800">17. Ong Chăm Gõ Mật</h4>
+                                    <p class="text-xs text-slate-500 font-semibold mt-1">Gõ 12 bông hoa thu thập mật ngọt đầy tổ.</p>
+                                </div>
+                            </div>
+                            <div class="px-4 pb-4 pt-2"><div class="w-full py-2.5 rounded-xl bg-gradient-to-r from-yellow-500 to-orange-500 text-white font-extrabold text-sm text-center">🎮 Chơi ngay</div></div>
+                        </article>
+                        <!-- 18. Robot Lập Trình -->
+                        <article data-action="play-game" data-game-id="lab:typing:robot" class="game-card-3d bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-2xs flex flex-col justify-between cursor-pointer group">
+                            <div>
+                                <div class="stage-3d-wrap h-36 bg-gradient-to-br from-cyan-600 via-sky-600 to-blue-700 flex items-center justify-center gap-3 px-4">
+                                    <div class="stage-3d-floor"></div>
+                                    <span class="emblem-3d-sat text-xl float-3d-a">⚙️</span>
+                                    <span class="emblem-3d-main text-4xl">🤖</span>
+                                    <span class="emblem-3d-sat text-xl float-3d-b">💡</span>
+                                </div>
+                                <div class="p-4 pb-2">
+                                    <h4 class="font-black text-base text-slate-800">18. Robot Lập Trình</h4>
+                                    <p class="text-xs text-slate-500 font-semibold mt-1">Gõ 12 lệnh điều khiển đơn giản cho Robot.</p>
+                                </div>
+                            </div>
+                            <div class="px-4 pb-4 pt-2"><div class="w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-700 text-white font-extrabold text-sm text-center">🎮 Chơi ngay</div></div>
+                        </article>
+                        <!-- 19. Đèn Lồng Đêm Trăng -->
+                        <article data-action="play-game" data-game-id="lab:typing:lantern" class="game-card-3d bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-2xs flex flex-col justify-between cursor-pointer group">
+                            <div>
+                                <div class="stage-3d-wrap h-36 bg-gradient-to-br from-orange-500 via-red-500 to-amber-500 flex items-center justify-center gap-3 px-4">
+                                    <div class="stage-3d-floor"></div>
+                                    <span class="emblem-3d-sat text-xl float-3d-a">🌕</span>
+                                    <span class="emblem-3d-main text-4xl">🏮</span>
+                                    <span class="emblem-3d-sat text-xl float-3d-b">✨</span>
+                                </div>
+                                <div class="p-4 pb-2">
+                                    <h4 class="font-black text-base text-slate-800">19. Đèn Lồng Đêm Trăng</h4>
+                                    <p class="text-xs text-slate-500 font-semibold mt-1">Gõ 12 từ sáng tạo thắp sáng đèn lồng.</p>
+                                </div>
+                            </div>
+                            <div class="px-4 pb-4 pt-2"><div class="w-full py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-red-500 text-white font-extrabold text-sm text-center">🎮 Chơi ngay</div></div>
+                        </article>
+                        <!-- 20. Nhà Vô Địch 10 Ngón -->
+                        <article data-action="play-game" data-game-id="lab:typing:champ" class="game-card-3d bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-2xs flex flex-col justify-between cursor-pointer group">
+                            <div>
+                                <div class="stage-3d-wrap h-36 bg-gradient-to-br from-amber-500 via-yellow-500 to-emerald-500 flex items-center justify-center gap-3 px-4">
+                                    <div class="stage-3d-floor"></div>
+                                    <span class="emblem-3d-sat text-xl float-3d-a">🥇</span>
+                                    <span class="emblem-3d-main text-4xl">🏆</span>
+                                    <span class="emblem-3d-sat text-xl float-3d-b">⌨️</span>
+                                </div>
+                                <div class="p-4 pb-2">
+                                    <h4 class="font-black text-base text-slate-800">20. Nhà Vô Địch 10 Ngón</h4>
+                                    <p class="text-xs text-slate-500 font-semibold mt-1">Chinh phục 12 thử thách tổng hợp nhận +15 ⭐.</p>
+                                </div>
+                            </div>
+                            <div class="px-4 pb-4 pt-2"><div class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-emerald-600 text-white font-extrabold text-sm text-center">🎮 Chơi ngay</div></div>
+                        </article>
                     </div>
 
                     <div id="labPaneMouseCards" class="hidden p-4 sm:p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 max-w-7xl mx-auto w-full">
@@ -862,6 +1087,57 @@
                                 </div>
                             </div>
                             <div class="px-4 pb-4 pt-2"><div class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-rose-500 text-white font-extrabold text-sm text-center">🎮 Chơi ngay</div></div>
+                        </article>
+
+                        <!-- 11. Bắn Sao Nhanh Tay -->
+                        <article data-action="play-game" data-game-id="lab:mouse:starclick" class="game-card-3d bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-2xs flex flex-col justify-between cursor-pointer group">
+                            <div><div class="stage-3d-wrap h-36 bg-gradient-to-br from-amber-500 via-yellow-400 to-orange-500 flex items-center justify-center gap-3 px-4"><div class="stage-3d-floor"></div><span class="emblem-3d-main text-4xl">⭐</span></div><div class="p-4 pb-2"><h4 class="font-black text-base text-slate-800">11. Bắn Sao Nhanh Tay</h4><p class="text-xs text-slate-500 font-semibold mt-1">Click 12 ngôi sao phát sáng nhận +10 ⭐.</p></div></div>
+                            <div class="px-4 pb-4 pt-2"><div class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-white font-extrabold text-sm text-center">🎮 Chơi ngay</div></div>
+                        </article>
+                        <!-- 12. Săn Quả Cầu Pha Lê -->
+                        <article data-action="play-game" data-game-id="lab:mouse:orb" class="game-card-3d bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-2xs flex flex-col justify-between cursor-pointer group">
+                            <div><div class="stage-3d-wrap h-36 bg-gradient-to-br from-cyan-500 via-blue-500 to-indigo-600 flex items-center justify-center gap-3 px-4"><div class="stage-3d-floor"></div><span class="emblem-3d-main text-4xl">🔮</span></div><div class="p-4 pb-2"><h4 class="font-black text-base text-slate-800">12. Săn Quả Cầu Pha Lê</h4><p class="text-xs text-slate-500 font-semibold mt-1">Rèn độ chính xác khi nhấp mục tiêu di chuyển.</p></div></div>
+                            <div class="px-4 pb-4 pt-2"><div class="w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-extrabold text-sm text-center">🎮 Chơi ngay</div></div>
+                        </article>
+                        <!-- 13. Thu Gom Hộp Quà -->
+                        <article data-action="play-game" data-game-id="lab:mouse:gift" class="game-card-3d bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-2xs flex flex-col justify-between cursor-pointer group">
+                            <div><div class="stage-3d-wrap h-36 bg-gradient-to-br from-rose-500 via-pink-500 to-amber-400 flex items-center justify-center gap-3 px-4"><div class="stage-3d-floor"></div><span class="emblem-3d-main text-4xl">🎁</span></div><div class="p-4 pb-2"><h4 class="font-black text-base text-slate-800">13. Thu Gom Hộp Quà</h4><p class="text-xs text-slate-500 font-semibold mt-1">Click thu gom 12 hộp quà sinh nhật.</p></div></div>
+                            <div class="px-4 pb-4 pt-2"><div class="w-full py-2.5 rounded-xl bg-gradient-to-r from-rose-500 to-pink-500 text-white font-extrabold text-sm text-center">🎮 Chơi ngay</div></div>
+                        </article>
+                        <!-- 14. Vườn Hoa Nở Rộ -->
+                        <article data-action="play-game" data-game-id="lab:mouse:garden" class="game-card-3d bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-2xs flex flex-col justify-between cursor-pointer group">
+                            <div><div class="stage-3d-wrap h-36 bg-gradient-to-br from-emerald-500 via-lime-500 to-teal-500 flex items-center justify-center gap-3 px-4"><div class="stage-3d-floor"></div><span class="emblem-3d-main text-4xl">🌻</span></div><div class="p-4 pb-2"><h4 class="font-black text-base text-slate-800">14. Vườn Hoa Nở Rộ</h4><p class="text-xs text-slate-500 font-semibold mt-1">Nhấp chuột đánh thức 12 bông hoa mùa xuân.</p></div></div>
+                            <div class="px-4 pb-4 pt-2"><div class="w-full py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-extrabold text-sm text-center">🎮 Chơi ngay</div></div>
+                        </article>
+                        <!-- 15. Bắt Bong Bóng Nước -->
+                        <article data-action="play-game" data-game-id="lab:mouse:bubble" class="game-card-3d bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-2xs flex flex-col justify-between cursor-pointer group">
+                            <div><div class="stage-3d-wrap h-36 bg-gradient-to-br from-sky-500 via-cyan-400 to-blue-500 flex items-center justify-center gap-3 px-4"><div class="stage-3d-floor"></div><span class="emblem-3d-main text-4xl">🫧</span></div><div class="p-4 pb-2"><h4 class="font-black text-base text-slate-800">15. Bắt Bong Bóng Nước</h4><p class="text-xs text-slate-500 font-semibold mt-1">Phản xạ nhấp chuột nhanh trên mặt hồ.</p></div></div>
+                            <div class="px-4 pb-4 pt-2"><div class="w-full py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-500 text-white font-extrabold text-sm text-center">🎮 Chơi ngay</div></div>
+                        </article>
+                        <!-- 16. Tìm Kho Báu Đảo Hoang -->
+                        <article data-action="play-game" data-game-id="lab:mouse:island" class="game-card-3d bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-2xs flex flex-col justify-between cursor-pointer group">
+                            <div><div class="stage-3d-wrap h-36 bg-gradient-to-br from-amber-600 via-orange-500 to-yellow-400 flex items-center justify-center gap-3 px-4"><div class="stage-3d-floor"></div><span class="emblem-3d-main text-4xl">🏴‍☠️</span></div><div class="p-4 pb-2"><h4 class="font-black text-base text-slate-800">16. Tìm Kho Báu Đảo Hoang</h4><p class="text-xs text-slate-500 font-semibold mt-1">Mở 12 rương kho báu trên đảo.</p></div></div>
+                            <div class="px-4 pb-4 pt-2"><div class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-600 to-orange-500 text-white font-extrabold text-sm text-center">🎮 Chơi ngay</div></div>
+                        </article>
+                        <!-- 17. Ghép Đôi Biểu Tượng -->
+                        <article data-action="play-game" data-game-id="lab:mouse:pair" class="game-card-3d bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-2xs flex flex-col justify-between cursor-pointer group">
+                            <div><div class="stage-3d-wrap h-36 bg-gradient-to-br from-violet-600 via-purple-500 to-fuchsia-500 flex items-center justify-center gap-3 px-4"><div class="stage-3d-floor"></div><span class="emblem-3d-main text-4xl">🧩</span></div><div class="p-4 pb-2"><h4 class="font-black text-base text-slate-800">17. Ghép Đôi Biểu Tượng</h4><p class="text-xs text-slate-500 font-semibold mt-1">Rèn quan sát &amp; click chuẩn xác 12 lần.</p></div></div>
+                            <div class="px-4 pb-4 pt-2"><div class="w-full py-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-500 text-white font-extrabold text-sm text-center">🎮 Chơi ngay</div></div>
+                        </article>
+                        <!-- 18. Chạm Đúng Huy Hiệu -->
+                        <article data-action="play-game" data-game-id="lab:mouse:badge" class="game-card-3d bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-2xs flex flex-col justify-between cursor-pointer group">
+                            <div><div class="stage-3d-wrap h-36 bg-gradient-to-br from-indigo-600 via-blue-600 to-sky-500 flex items-center justify-center gap-3 px-4"><div class="stage-3d-floor"></div><span class="emblem-3d-main text-4xl">🎖️</span></div><div class="p-4 pb-2"><h4 class="font-black text-base text-slate-800">18. Chạm Đúng Huy Hiệu</h4><p class="text-xs text-slate-500 font-semibold mt-1">Nhấp 12 huy hiệu học tập xuất sắc.</p></div></div>
+                            <div class="px-4 pb-4 pt-2"><div class="w-full py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-sky-500 text-white font-extrabold text-sm text-center">🎮 Chơi ngay</div></div>
+                        </article>
+                        <!-- 19. Bắn Tên Lửa Kẹo Ngọt -->
+                        <article data-action="play-game" data-game-id="lab:mouse:candy" class="game-card-3d bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-2xs flex flex-col justify-between cursor-pointer group">
+                            <div><div class="stage-3d-wrap h-36 bg-gradient-to-br from-pink-500 via-rose-400 to-amber-300 flex items-center justify-center gap-3 px-4"><div class="stage-3d-floor"></div><span class="emblem-3d-main text-4xl">🍭</span></div><div class="p-4 pb-2"><h4 class="font-black text-base text-slate-800">19. Bắn Tên Lửa Kẹo Ngọt</h4><p class="text-xs text-slate-500 font-semibold mt-1">Click thu thập 12 viên kẹo cầu vồng.</p></div></div>
+                            <div class="px-4 pb-4 pt-2"><div class="w-full py-2.5 rounded-xl bg-gradient-to-r from-pink-500 to-rose-500 text-white font-extrabold text-sm text-center">🎮 Chơi ngay</div></div>
+                        </article>
+                        <!-- 20. Bậc Thầy Chuột Máy Tính -->
+                        <article data-action="play-game" data-game-id="lab:mouse:master" class="game-card-3d bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-2xs flex flex-col justify-between cursor-pointer group">
+                            <div><div class="stage-3d-wrap h-36 bg-gradient-to-br from-teal-600 via-emerald-500 to-cyan-500 flex items-center justify-center gap-3 px-4"><div class="stage-3d-floor"></div><span class="emblem-3d-main text-4xl">🖱️</span></div><div class="p-4 pb-2"><h4 class="font-black text-base text-slate-800">20. Bậc Thầy Chuột Máy Tính</h4><p class="text-xs text-slate-500 font-semibold mt-1">Thử thách chuột tổng hợp nhận +15 ⭐.</p></div></div>
+                            <div class="px-4 pb-4 pt-2"><div class="w-full py-2.5 rounded-xl bg-gradient-to-r from-teal-600 to-cyan-500 text-white font-extrabold text-sm text-center">🎮 Chơi ngay</div></div>
                         </article>
                     </div>
                 </div>
@@ -1402,6 +1678,54 @@
         </div>
     </div>
 
+    <!-- MODAL K: LIÊN HỆ VIẾT PHẦN MỀM GIÁO DỤC -->
+    <div id="contactModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-xs z-[92] hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl border-2 border-cyan-500 overflow-hidden animate-pop my-auto">
+            <div class="bg-gradient-to-r from-cyan-600 via-sky-600 to-blue-700 text-white px-5 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <span class="text-2xl">💻</span>
+                    <div>
+                        <h3 class="font-black text-base sm:text-lg leading-tight">Liên Hệ Viết Phần Mềm Giáo Dục</h3>
+                        <p class="text-[11px] font-bold text-cyan-100">Thiết kế web tương tác, trò chơi học tập, quản lý lớp học &amp; SKKN</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeModal('contactModal')" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center font-bold cursor-pointer">✕</button>
+            </div>
+            <div class="p-5 sm:p-6 space-y-4">
+                <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-2.5">
+                    <div class="text-xs font-extrabold uppercase tracking-wider text-cyan-700">Người phụ trách</div>
+                    <div id="contactNameDisplay" class="text-base sm:text-lg font-black text-slate-900">Thầy Trần Trung Kiên</div>
+                    <div id="contactDescDisplay" class="text-xs sm:text-sm font-semibold text-slate-600 leading-relaxed">
+                        Nhận thiết kế phần mềm giáo dục, trò chơi học tập, hệ thống quản lý lớp học và hỗ trợ triển khai theo nhu cầu trường học.
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5">
+                        <div class="text-[11px] font-extrabold text-emerald-700 uppercase">📞 Số điện thoại</div>
+                        <div id="contactPhoneDisplay" class="text-sm sm:text-base font-black text-slate-900 mt-0.5">Chưa cập nhật</div>
+                    </div>
+                    <div class="rounded-2xl bg-blue-50 border border-blue-200 p-3.5">
+                        <div class="text-[11px] font-extrabold text-blue-700 uppercase">💬 Zalo / Liên kết</div>
+                        <div id="contactZaloDisplay" class="text-sm sm:text-base font-black text-slate-900 mt-0.5 break-all">Chưa cập nhật</div>
+                    </div>
+                </div>
+
+                <div class="rounded-2xl bg-indigo-50/70 border border-indigo-200 p-3.5 space-y-1">
+                    <div class="text-[11px] font-extrabold text-indigo-700 uppercase">✉️ Email &amp; Ghi chú</div>
+                    <div id="contactEmailDisplay" class="text-xs sm:text-sm font-extrabold text-slate-800 break-all">Chưa cập nhật</div>
+                    <div id="contactNoteDisplay" class="text-xs font-semibold text-slate-600"></div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-end gap-2 pt-1">
+                    <button type="button" onclick="copyContactInfo()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold text-xs sm:text-sm cursor-pointer">📋 Sao chép liên hệ</button>
+                    <a id="contactCallLink" href="#" class="hidden px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm">📞 Gọi ngay</a>
+                    <a id="contactZaloLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs sm:text-sm">💬 Mở Zalo / Link</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- MODAL J: BẢNG QUẢN TRỊ (Zxc@12345) — QUẢN LÝ GAME (THÊM / SỬA / XÓA) & FIREBASE -->
     <div id="adminModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-xs z-[90] hidden items-center justify-center p-3 sm:p-4 overflow-y-auto">
         <div class="bg-white w-full max-w-4xl rounded-3xl shadow-2xl border border-slate-200 overflow-hidden animate-pop my-auto">
@@ -1542,10 +1866,18 @@
                 <!-- TAB 2: CẤU HÌNH YOUTUBE & FIREBASE -->
                 <div id="adminPaneSystem" class="hidden p-5 sm:p-6 space-y-5 overflow-y-auto custom-scroll">
                     <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-200 space-y-3">
-                        <h4 class="font-black text-sm text-rose-900">📺 1. Cấu Hình Video YouTube Bắt Buộc Xem Trước Khi Chơi</h4>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h4 class="font-black text-sm text-rose-900">📺 1. Cấu Hình Video YouTube Bắt Buộc Xem Trước Khi Chơi</h4>
+                            <label class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white border border-rose-300 cursor-pointer select-none shadow-2xs">
+                                <input type="checkbox" id="adminYtEnabled" onchange="updateAdminYtToggleLabel()" checked class="sr-only peer">
+                                <span class="w-10 h-5 rounded-full bg-slate-300 peer-checked:bg-emerald-500 relative transition after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-4 after:h-4 after:rounded-full after:bg-white after:transition peer-checked:translate-x-5"></span>
+                                <span id="adminYtEnabledLabel" class="text-xs font-black text-emerald-700">🟢 Đang BẬT</span>
+                            </label>
+                        </div>
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                             <input type="url" id="adminYtUrl" placeholder="https://www.youtube.com/watch?v=..." class="sm:col-span-2 px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold bg-white">
                             <select id="adminYtDuration" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-extrabold bg-white">
+                                <option value="0">0 giây (Bỏ qua đếm)</option>
                                 <option value="10">10 giây (Mặc định)</option>
                                 <option value="15">15 giây</option>
                                 <option value="20">20 giây</option>
@@ -1565,6 +1897,18 @@
                             <button type="button" onclick="saveAndConnectFirebase()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs cursor-pointer">🔗 Kết nối &amp; Đồng bộ ngay</button>
                             <button type="button" onclick="disconnectFirebase()" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-extrabold text-xs cursor-pointer">Ngắt kết nối</button>
                         </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-cyan-50/70 border border-cyan-200 space-y-3">
+                        <h4 class="font-black text-sm text-cyan-950">📩 3. Thông Tin Liên Hệ Viết Phần Mềm Giáo Dục</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <input type="text" id="adminContactName" placeholder="Tên người liên hệ (VD: Thầy Trần Trung Kiên)" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-bold bg-white">
+                            <input type="tel" id="adminContactPhone" placeholder="Số điện thoại (VD: 09xx xxx xxx)" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-bold bg-white">
+                            <input type="text" id="adminContactZalo" placeholder="Zalo hoặc link liên hệ (https://zalo.me/...)" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold bg-white">
+                            <input type="email" id="adminContactEmail" placeholder="Email liên hệ" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold bg-white">
+                        </div>
+                        <textarea id="adminContactDesc" rows="2" placeholder="Giới thiệu dịch vụ viết phần mềm giáo dục, thời gian hỗ trợ, ghi chú..." class="w-full p-3 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold bg-white"></textarea>
+                        <button type="button" onclick="saveContactSettings()" class="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white font-extrabold text-xs cursor-pointer">💾 Lưu thông tin liên hệ</button>
                     </div>
 
                     <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2">
@@ -1601,12 +1945,15 @@
         /* MODULE 1: TRẠNG THÁI TOÀN CỤC & ÂM THANH WEB AUDIO API                    */
         /* ========================================================================= */
         var STORAGE_KEYS = {
+            PROFILE: 'sanchoi_student_profile_v6',
             RECORDS: 'sanchoi_records_v6',
             STARS: 'sanchoi_stars_v6',
             AVATAR: 'sanchoi_avatar_v6',
+            YT_ENABLED: 'sanchoi_yt_enabled_v6',
             YT_URL: 'sanchoi_yt_url_v6',
             YT_SEC: 'sanchoi_yt_sec_v6',
             WHEEL_SPINS: 'sanchoi_wheel_spins_v6',
+            CONTACT: 'sanchoi_contact_info_v6',
             FB_CFG: 'sanchoi_fb_cfg_v6',
             CUSTOM_GAMES: 'sanchoi_custom_games_v6'
         };
@@ -1615,7 +1962,15 @@
         var gameRecords = [];
         var totalStars = 0;
         var currentAvatar = '🦉';
-        var studentInfo = { name: '', cls: '3A1' };
+        var studentInfo = { name: '', age: '', address: '', cls: '3A1' };
+        try {
+            var savedProf = JSON.parse(localStorage.getItem(STORAGE_KEYS.PROFILE) || 'null');
+            if (savedProf && typeof savedProf === 'object') {
+                studentInfo.name = (savedProf.name || '').trim();
+                studentInfo.age = (savedProf.age || '').trim();
+                studentInfo.address = (savedProf.address || '').trim();
+            }
+        } catch (e) {}
         var isSoundMuted = false;
 
         try {
@@ -1684,9 +2039,11 @@
         function syncHeaderStats() {
             var sEl = document.getElementById('heroTotalStars');
             var aEl = document.getElementById('heroAvatarEmoji');
+            var nEl = document.getElementById('heroStudentNameLabel');
             var displayStars = studentInfo.name ? getStudentStarBalance(studentInfo.name) : totalStars;
             if (sEl) sEl.textContent = displayStars;
             if (aEl) aEl.textContent = currentAvatar;
+            if (nEl) nEl.textContent = studentInfo.name || 'Nhập tên';
         }
 
         function launchFireworks() {
@@ -1931,7 +2288,7 @@
             var bSub = document.getElementById('bannerSubtitleCount');
             var aBadge = document.getElementById('adminTotalGamesBadge');
             var aListLabel = document.getElementById('adminListCountLabel');
-            var text = 'Thầy Trần Trung Kiên • Hệ thống ' + total + ' trò chơi kiến thức & 20 trò thực hành Tin học';
+            var text = 'Thầy Trần Trung Kiên • Hệ thống ' + total + ' trò chơi kiến thức & 40 trò thực hành Tin học';
             if (hSub) hSub.textContent = text;
             if (bSub) bSub.textContent = text;
             if (aBadge) aBadge.textContent = total;
@@ -1997,7 +2354,27 @@
             'mouse:apple': { title: 'Hái Táo Trên Cây Thần', tab: 'mouse', sub: 'apple' },
             'mouse:dots': { title: 'Nối Số Vẽ Hình Hoạt Hình', tab: 'mouse', sub: 'dots' },
             'mouse:memory': { title: 'Lật Thẻ Trí Nhớ Thú Cưng', tab: 'mouse', sub: 'memory' },
-            'mouse:cake': { title: 'Trang Trí Bánh Kem Sinh Nhật', tab: 'mouse', sub: 'cake' }
+            'mouse:cake': { title: 'Trang Trí Bánh Kem Sinh Nhật', tab: 'mouse', sub: 'cake' },
+            'typing:morse': { title: '11. Gõ Mã Số & Ký Hiệu', tab: 'typing', sub: 'extra' },
+            'typing:rhythm': { title: '12. Nhịp Điệu Hàng Phím', tab: 'typing', sub: 'extra' },
+            'typing:vocab': { title: '13. Thư Viện Từ Vựng Nhanh', tab: 'typing', sub: 'extra' },
+            'typing:jungle': { title: '14. Giải Mật Thư Rừng Xanh', tab: 'typing', sub: 'extra' },
+            'typing:train': { title: '15. Tàu Hỏa Chở Chữ', tab: 'typing', sub: 'extra' },
+            'typing:hero': { title: '16. Siêu Nhân Gõ Chữ', tab: 'typing', sub: 'extra' },
+            'typing:honey': { title: '17. Ong Chăm Gõ Mật', tab: 'typing', sub: 'extra' },
+            'typing:robot': { title: '18. Robot Lập Trình', tab: 'typing', sub: 'extra' },
+            'typing:lantern': { title: '19. Đèn Lồng Đêm Trăng', tab: 'typing', sub: 'extra' },
+            'typing:champ': { title: '20. Nhà Vô Địch 10 Ngón', tab: 'typing', sub: 'extra' },
+            'mouse:starclick': { title: '11. Bắn Sao Nhanh Tay', tab: 'mouse', sub: 'extra' },
+            'mouse:orb': { title: '12. Săn Quả Cầu Pha Lê', tab: 'mouse', sub: 'extra' },
+            'mouse:gift': { title: '13. Thu Gom Hộp Quà', tab: 'mouse', sub: 'extra' },
+            'mouse:garden': { title: '14. Vườn Hoa Nở Rộ', tab: 'mouse', sub: 'extra' },
+            'mouse:bubble': { title: '15. Bắt Bong Bóng Nước', tab: 'mouse', sub: 'extra' },
+            'mouse:island': { title: '16. Tìm Kho Báu Đảo Hoang', tab: 'mouse', sub: 'extra' },
+            'mouse:pair': { title: '17. Ghép Đôi Biểu Tượng', tab: 'mouse', sub: 'extra' },
+            'mouse:badge': { title: '18. Chạm Đúng Huy Hiệu', tab: 'mouse', sub: 'extra' },
+            'mouse:candy': { title: '19. Bắn Tên Lửa Kẹo Ngọt', tab: 'mouse', sub: 'extra' },
+            'mouse:master': { title: '20. Bậc Thầy Chuột Máy Tính', tab: 'mouse', sub: 'extra' },
         };
 
         /* ========================================================================= */
@@ -2078,9 +2455,12 @@
 
         function getYoutubeConfig() {
             var url = localStorage.getItem(STORAGE_KEYS.YT_URL) || DEFAULT_YT_URL;
-            var sec = parseInt(localStorage.getItem(STORAGE_KEYS.YT_SEC) || '10', 10);
-            if (isNaN(sec) || sec < 5) sec = 10;
-            return { url: url, sec: sec };
+            var secRaw = localStorage.getItem(STORAGE_KEYS.YT_SEC);
+            var sec = secRaw === null ? 10 : parseInt(secRaw, 10);
+            if (isNaN(sec) || sec < 0) sec = 10;
+            var enabledRaw = localStorage.getItem(STORAGE_KEYS.YT_ENABLED);
+            var enabled = enabledRaw === null ? true : (enabledRaw !== '0' && enabledRaw !== 'false');
+            return { url: url, sec: sec, enabled: enabled };
         }
 
         function cleanupYoutubeListeners() {
@@ -2155,6 +2535,15 @@
             ytCompleted = false;
 
             var cfg = getYoutubeConfig();
+            if (!cfg.enabled || cfg.sec <= 0) {
+                ytCompleted = true;
+                if (studentInfo && studentInfo.name) {
+                    launchGameDirectly(gameId);
+                } else {
+                    openStudentNameModal();
+                }
+                return;
+            }
             ytRequiredSec = cfg.sec;
             ytOpenedAt = Date.now();
 
@@ -2208,7 +2597,13 @@
             } catch (e) {}
 
             closeModal('youtubeGateModal');
-            openStudentNameModal();
+            if (studentInfo && studentInfo.name && currentPendingGameId) {
+                var gid = currentPendingGameId;
+                currentPendingGameId = null;
+                launchGameDirectly(gid);
+            } else {
+                openStudentNameModal();
+            }
         }
 
         function cancelYoutubeGate() {
@@ -2247,13 +2642,38 @@
             }).join('');
         }
 
+        function launchGameDirectly(targetId) {
+            if (!targetId) return;
+            enterBrowserFullscreenSafe();
+            if (targetId.indexOf('lab:') === 0) {
+                var parts = targetId.split(':');
+                openItLabHub(parts[1] || 'typing', parts[2] || 'monkey');
+            } else {
+                launchKnowledgeGame(targetId);
+            }
+        }
+
+        function openOnboardingModal() {
+            currentPendingGameId = null;
+            openStudentNameModal();
+        }
+
         function openStudentNameModal() {
-            document.getElementById('studentModalGameLabel').textContent = 'Trò chơi: ' + getPendingGameTitle(currentPendingGameId);
+            var lbl = document.getElementById('studentModalGameLabel');
+            if (currentPendingGameId) {
+                lbl.textContent = 'Trò chơi: ' + getPendingGameTitle(currentPendingGameId);
+            } else {
+                lbl.textContent = 'Nhập đầy đủ Họ tên, Tuổi, Nơi ở để hiển thị trên Giấy khen & cộng dồn điểm!';
+            }
             var inp = document.getElementById('inputStudentName');
-            if (studentInfo.name) inp.value = studentInfo.name;
+            var ageInp = document.getElementById('inputStudentAge');
+            var addrInp = document.getElementById('inputStudentAddress');
+            if (inp) inp.value = studentInfo.name || '';
+            if (ageInp) ageInp.value = studentInfo.age || '';
+            if (addrInp) addrInp.value = studentInfo.address || '';
             renderRecentStudentChips();
             showModalFlex('studentModal');
-            setTimeout(function() { inp.focus(); }, 80);
+            setTimeout(function() { if (inp) inp.focus(); }, 80);
         }
 
         function closeStudentModal() {
@@ -2268,21 +2688,29 @@
                 showToast('Em hãy nhập họ và tên trước khi vào chơi nhé!', '✍️');
                 return;
             }
+            var ageVal = (document.getElementById('inputStudentAge').value || '').trim();
+            var addrVal = (document.getElementById('inputStudentAddress').value || '').trim();
             studentInfo.name = nameVal;
+            studentInfo.age = ageVal;
+            studentInfo.address = addrVal;
             studentInfo.cls = '';
+            try {
+                localStorage.setItem(STORAGE_KEYS.PROFILE, JSON.stringify({
+                    name: nameVal,
+                    age: ageVal,
+                    address: addrVal
+                }));
+            } catch (err) {}
             syncHeaderStats();
 
             var targetId = currentPendingGameId;
             closeModal('studentModal');
             currentPendingGameId = null;
 
-            if (!targetId) return;
-            enterBrowserFullscreenSafe();
-            if (targetId.indexOf('lab:') === 0) {
-                var parts = targetId.split(':');
-                openItLabHub(parts[1] || 'typing', parts[2] || 'monkey');
+            if (targetId) {
+                launchGameDirectly(targetId);
             } else {
-                launchKnowledgeGame(targetId);
+                showToast('Chào ' + nameVal + '! Bấm vào bất kỳ game nào để chơi ngay!', '🎓');
             }
         }
 
@@ -2642,13 +3070,7 @@
 
             var wheelBanner = document.getElementById('wheelReadyBanner');
             if (wheelBanner) {
-                var wStatus = checkStudentWheelEligibility(studentInfo.name);
-                if (wStatus.canSpin) {
-                    wheelBanner.classList.remove('hidden');
-                    showToast('Chúc mừng ' + studentInfo.name + '! Em có thể vào Vòng Quay May Mắn để tăng sao!', '🎡');
-                } else {
-                    wheelBanner.classList.add('hidden');
-                }
+                wheelBanner.classList.remove('hidden');
             }
         }
 
@@ -2744,6 +3166,15 @@
                 var box = document.getElementById('msGameBox-' + k);
                 if (box) box.classList.toggle('hidden', !(tab === 'mouse' && k === sub));
             });
+            var extraBox = document.getElementById('extraLabGameBox');
+            if (extraBox) {
+                extraBox.classList.toggle('hidden', sub !== 'extra');
+                if (sub === 'extra') {
+                    window._currentExtraKey = tab + ':' + (currentPendingGameId ? (window._lastClickedLabId || '').replace('lab:', '').split(':')[1] : 'morse');
+                    startExtraLabGame();
+                    return;
+                }
+            }
 
             if (tab === 'typing') {
                 if (sub === 'monkey') {
@@ -2810,12 +3241,7 @@
                 durationSec: sec,
                 timestamp: Date.now()
             });
-            var wStatus = checkStudentWheelEligibility(sName);
-            if (wStatus.canSpin) {
-                setTimeout(function() {
-                    showToast('Chúc mừng ' + sName + '! Em đã hoàn thành trò chơi, hãy vào 🎡 Vòng quay để nhận thêm sao nhé!', '🎡');
-                }, 1200);
-            }
+            showToast('Chúc mừng ' + sName + '! Điểm & sao đã đồng bộ lên Bảng Vàng hệ sinh thái.', '🏆');
         }
 
         var pendingExitCallback = null;
@@ -2869,7 +3295,7 @@
 
         function updateMonkeyClimbUI() {
             var pct = Math.min(100, Math.round((mkSteps / 50) * 100));
-            var speedMult = (1 + mkSteps * 0.035).toFixed(2);
+            var speedMult = (1 + mkSteps * 0.012).toFixed(2);
             document.getElementById('mkStepText').textContent = mkSteps;
             document.getElementById('mkSpeedText').textContent = speedMult;
             document.getElementById('mkScoreText').textContent = mkScore;
@@ -2896,8 +3322,8 @@
 
             spawnMonkeyFallingWord();
             mkSpawnTimer = setInterval(function() {
-                if (mkRunning && mkWords.length < 4) spawnMonkeyFallingWord();
-            }, 2100);
+                if (mkRunning && mkWords.length < 2) spawnMonkeyFallingWord();
+            }, 3400);
             mkLastFrame = performance.now();
             mkRafId = requestAnimationFrame(stepMonkeyClimbFrame);
         }
@@ -2916,7 +3342,7 @@
             el.style.top = '-48px';
             layer.appendChild(el);
 
-            var baseSpeed = 38 + mkSteps * 1.65 + Math.random() * 14;
+            var baseSpeed = 16 + mkSteps * 0.32 + Math.random() * 5;
             mkWords.push({ text: text, y: -48, speed: baseSpeed, el: el });
         }
 
@@ -3015,7 +3441,7 @@
             for (var k = 0; k < 5; k++) spawnSwimmingFish();
 
             fishSpawnTimer = setInterval(function() {
-                if (fishRunning && fishList.length < 7) spawnSwimmingFish();
+                if (fishRunning && fishList.length < 5) spawnSwimmingFish();
             }, 1700);
 
             fishClockTimer = setInterval(function() {
@@ -3053,7 +3479,7 @@
                 '<span class="mt-1 rounded-2xl font-mono font-black tracking-wider shadow-xl ' + spec.badgeCls + '">' + text + '</span>';
             layer.appendChild(el);
 
-            var speed = (goRight ? 1 : -1) * (42 + Math.random() * 48);
+            var speed = (goRight ? 1 : -1) * (20 + Math.random() * 16);
             fishList.push({ text: text, x: x, y: y, speed: speed, el: el });
         }
 
@@ -3145,7 +3571,7 @@
             tpRunning = true;
             document.getElementById('typingOverlayBox').classList.add('hidden');
             spawnMeteor();
-            tpSpawnTimer = setInterval(function() { if (tpRunning) spawnMeteor(); }, 1500);
+            tpSpawnTimer = setInterval(function() { if (tpRunning && tpMeteors.length < 4) spawnMeteor(); }, 2600);
             tpLastFrame = performance.now();
             tpRafId = requestAnimationFrame(stepTypingFrame);
         }
@@ -3163,7 +3589,7 @@
             el.style.left = x + 'px';
             el.style.top = '-48px';
             layer.appendChild(el);
-            tpMeteors.push({ text: text, y: -48, speed: 55 + Math.random() * 35, el: el });
+            tpMeteors.push({ text: text, y: -48, speed: 22 + Math.random() * 12, el: el });
         }
 
         function stepTypingFrame(now) {
@@ -3293,7 +3719,7 @@
                     ov.classList.remove('hidden');
                 }
             }, 1000);
-            blSpawnId = setInterval(function() { if (blRunning) spawnBalloon(); }, 950);
+            blSpawnId = setInterval(function() { if (blRunning && blBalloons.length < 6) spawnBalloon(); }, 1850);
             spawnBalloon();
             blLastFrame = performance.now();
             blRafId = requestAnimationFrame(stepBalloonFrame);
@@ -3313,7 +3739,7 @@
             el.style.left = x + 'px';
             el.style.top = startY + 'px';
             layer.appendChild(el);
-            blBalloons.push({ ch: ch, y: startY, speed: 60 + Math.random() * 40, el: el });
+            blBalloons.push({ ch: ch, y: startY, speed: 26 + Math.random() * 14, el: el });
         }
 
         function stepBalloonFrame(now) {
@@ -4122,6 +4548,84 @@
         /* ========================================================================= */
         var firebaseDbRef = null;
 
+
+        var ECOSYSTEM_PORTAL_URL = 'https://vuihoctinhoc.vercel.app';
+        function openAdvancedPortalWithContext(e) {
+            try {
+                var url = new URL(ECOSYSTEM_PORTAL_URL);
+                url.searchParams.set('source', 'sanchoigiaitri');
+                if (studentInfo && studentInfo.name) {
+                    url.searchParams.set('student', studentInfo.name);
+                }
+                url.searchParams.set('stars', String(studentInfo.name ? getStudentStarBalance(studentInfo.name) : totalStars));
+                if (e && e.currentTarget) e.currentTarget.href = url.toString();
+            } catch (err) {}
+            return true;
+        }
+
+
+        var EXTRA_PROMPTS = {
+            'typing:morse': ['12A', '34B', '56C', '78D', '90E', 'F12', 'G34', 'H56', 'K78', 'L90', 'M24', 'N68'],
+            'typing:rhythm': ['FJ', 'DK', 'SL', 'FJF', 'DKD', 'SLS', 'FJDK', 'SLFJ', 'KDJF', 'LSAF', 'JFDK', 'KSLF'],
+            'typing:vocab': ['HOC', 'BAN', 'SACH', 'TIN', 'MAY', 'SAO', 'CHU', 'SO', 'LOA', 'DEN', 'LOP', 'THAY'],
+            'typing:jungle': ['CAY', 'LA', 'HOA', 'RUNG', 'SUOI', 'NUI', 'CHIM', 'THU', 'DAO', 'MUA', 'GIO', 'KHO'],
+            'typing:train': ['GA1', 'GA2', 'GA3', 'TOA4', 'TOA5', 'VE6', 'RAY7', 'DEN8', 'CO9', 'TAU10', 'SAN11', 'DICH'],
+            'typing:hero': ['TIA', 'KHIEN', 'BAY', 'SAO', 'DUNG', 'MANH', 'BAO', 'VE', 'NHANH', 'GIOI', 'VO', 'DICH'],
+            'typing:honey': ['MAT', 'ONG', 'HOA', 'VANG', 'TO', 'NGOT', 'BAY', 'XA', 'NHIEU', 'DAY', 'XINH', 'TUI'],
+            'typing:robot': ['DI', 'LEN', 'RẼ', 'QUAY', 'DUNG', 'QUET', 'DOC', 'GUI', 'NHAN', 'MO', 'KHOA', 'XONG'],
+            'typing:lantern': ['DEN', 'TRANG', 'SAO', 'DO', 'VANG', 'XANH', 'HONG', 'TIM', 'SANG', 'DEP', 'VUI', 'TET'],
+            'typing:champ': ['TINHOC', 'BANPHIM', 'CHUOT', 'MANHINH', 'THAYKIEN', 'HOCSINH', 'CHAMCHI', 'THONGMINH', 'TUYETVOI', 'CHIEN', 'THANG', '100SAO']
+        };
+        var extraProg = 0, extraScore = 0, extraTargetWord = '';
+        function startExtraLabGame() {
+            isItLabGameCompleted = false;
+            extraProg = 0; extraScore = 0;
+            var key = window._currentExtraKey || 'typing:morse';
+            var meta = IT_LAB_CATALOG[key] || { title: 'Trò chơi mở rộng' };
+            document.getElementById('extraLabTitleBar').textContent = '🎮 ' + meta.title;
+            renderExtraStep();
+        }
+        function renderExtraStep() {
+            var key = window._currentExtraKey || 'typing:morse';
+            var arena = document.getElementById('extraLabArena');
+            document.getElementById('extraLabProg').textContent = extraProg;
+            document.getElementById('extraLabScore').textContent = extraScore;
+            if (extraProg >= 12) {
+                isItLabGameCompleted = true; SoundFX.win(); launchFireworks();
+                var stars = (key.indexOf('champ') !== -1 || key.indexOf('master') !== -1) ? 15 : 10;
+                var title = (IT_LAB_CATALOG[key] && IT_LAB_CATALOG[key].title) || key;
+                recordItLabResult(title, extraScore + 60, stars, 12, 30);
+                arena.innerHTML = '<div class="text-center space-y-3"><div class="text-6xl">🏆</div><h4 class="text-3xl font-black text-amber-300">Hoàn Thành Xuất Sắc (+' + stars + ' ⭐)!</h4></div>';
+                return;
+            }
+            if (key.indexOf('typing:') === 0) {
+                var pool = EXTRA_PROMPTS[key] || EXTRA_PROMPTS['typing:vocab'];
+                extraTargetWord = pool[extraProg % pool.length];
+                arena.innerHTML = '<div class="text-center space-y-5 w-full max-w-xl">' +
+                    '<div class="text-sm font-bold text-cyan-300 uppercase">Gõ chính xác chuỗi ký tự (phù hợp lớp 2–3):</div>' +
+                    '<div class="px-8 py-4 rounded-3xl bg-white text-slate-950 font-mono font-black text-4xl sm:text-5xl tracking-widest shadow-xl">' + extraTargetWord + '</div>' +
+                    '<input type="text" id="extraTypingInput" autocomplete="off" spellcheck="false" class="w-full px-5 py-4 rounded-2xl border-4 border-amber-400 bg-slate-900 text-amber-300 font-mono font-black text-2xl sm:text-3xl text-center uppercase focus:outline-none">' +
+                '</div>';
+                var inp = document.getElementById('extraTypingInput');
+                inp.focus();
+                inp.oninput = function() {
+                    if ((inp.value || '').trim().toUpperCase() === extraTargetWord.toUpperCase()) {
+                        SoundFX.correct(); extraProg++; extraScore += 15; renderExtraStep();
+                    }
+                };
+            } else {
+                var icons = ['⭐', '🔮', '🎁', '🌻', '🫧', '🏴‍☠️', '🧩', '🎖️', '🍭', '🖱️'];
+                var ic = icons[extraProg % icons.length];
+                var leftPct = 15 + Math.floor(Math.random() * 70);
+                var topPct = 20 + Math.floor(Math.random() * 60);
+                arena.innerHTML = '<div class="text-xs sm:text-sm font-bold text-amber-200 absolute top-4">Nhấp chuột trúng mục tiêu để ghi điểm thời gian thực!</div>' +
+                    '<button type="button" id="extraMouseTargetBtn" style="left:' + leftPct + '%;top:' + topPct + '%;" class="absolute -translate-x-1/2 -translate-y-1/2 w-24 h-24 rounded-full bg-white text-5xl shadow-2xl border-4 border-amber-400 hover:scale-110 transition cursor-pointer">' + ic + '</button>';
+                document.getElementById('extraMouseTargetBtn').onclick = function() {
+                    SoundFX.correct(); extraProg++; extraScore += 15; renderExtraStep();
+                };
+            }
+        }
+
         function saveCompletedRecord(rec) {
             gameRecords.unshift(rec);
             if (gameRecords.length > 250) gameRecords = gameRecords.slice(0, 250);
@@ -4132,7 +4636,22 @@
             syncHeaderStats();
 
             if (firebaseDbRef) {
-                try { firebaseDbRef.ref('records').push(rec); } catch (e) {}
+                try {
+                    var ecoRec = Object.assign({}, rec, { source: 'sanchoigiaitri' });
+                    firebaseDbRef.ref('records').push(ecoRec);
+                    firebaseDbRef.ref('ecosystemLeaderboard/records').push(ecoRec);
+                    var key = (rec.studentName || '').trim().toLowerCase().replace(/[.#$\[\]]/g, '_');
+                    if (key) {
+                        var sumStars = getStudentStarBalance(rec.studentName);
+                        firebaseDbRef.ref('ecosystemLeaderboard/players/' + key).set({
+                            studentName: rec.studentName,
+                            stars: sumStars,
+                            lastGame: rec.gameTitle,
+                            source: 'sanchoigiaitri',
+                            updatedAt: Date.now()
+                        });
+                    }
+                } catch (e) {}
             }
         }
 
@@ -4909,9 +5428,17 @@
                 document.getElementById('adminLoginPane').classList.add('hidden');
                 document.getElementById('adminDashboardPane').classList.remove('hidden');
                 var cfg = getYoutubeConfig();
+                document.getElementById('adminYtEnabled').checked = cfg.enabled !== false;
+                updateAdminYtToggleLabel();
                 document.getElementById('adminYtUrl').value = cfg.url;
                 document.getElementById('adminYtDuration').value = String(cfg.sec);
                 document.getElementById('adminFirebaseConfig').value = localStorage.getItem(STORAGE_KEYS.FB_CFG) || '';
+                var cInfo = getContactInfo();
+                document.getElementById('adminContactName').value = cInfo.name;
+                document.getElementById('adminContactPhone').value = cInfo.phone;
+                document.getElementById('adminContactZalo').value = cInfo.zalo;
+                document.getElementById('adminContactEmail').value = cInfo.email;
+                document.getElementById('adminContactDesc').value = cInfo.desc;
                 document.getElementById('adminRecordCount').textContent = gameRecords.length;
                 updateGamesCountIndicators();
                 resetAdminGameForm();
@@ -5188,12 +5715,124 @@
             wrap.innerHTML = html;
         }
 
+        function updateAdminYtToggleLabel() {
+            var chk = document.getElementById('adminYtEnabled');
+            var lbl = document.getElementById('adminYtEnabledLabel');
+            if (!chk || !lbl) return;
+            if (chk.checked) {
+                lbl.textContent = '🟢 Đang BẬT';
+                lbl.className = 'text-xs font-black text-emerald-700';
+            } else {
+                lbl.textContent = '🔴 Đang TẮT';
+                lbl.className = 'text-xs font-black text-rose-700';
+            }
+        }
+
+
+        var DEFAULT_CONTACT_INFO = {
+            name: 'Thầy Trần Trung Kiên',
+            phone: '',
+            zalo: '',
+            email: '',
+            desc: 'Nhận thiết kế phần mềm giáo dục, trò chơi học tập, hệ thống quản lý lớp học và hỗ trợ triển khai theo nhu cầu trường học.'
+        };
+
+        function getContactInfo() {
+            try {
+                var raw = JSON.parse(localStorage.getItem(STORAGE_KEYS.CONTACT) || 'null');
+                if (raw && typeof raw === 'object') {
+                    return {
+                        name: raw.name || DEFAULT_CONTACT_INFO.name,
+                        phone: raw.phone || '',
+                        zalo: raw.zalo || '',
+                        email: raw.email || '',
+                        desc: raw.desc || DEFAULT_CONTACT_INFO.desc
+                    };
+                }
+            } catch (e) {}
+            return Object.assign({}, DEFAULT_CONTACT_INFO);
+        }
+
+        function saveContactSettings() {
+            var info = {
+                name: (document.getElementById('adminContactName').value || '').trim() || DEFAULT_CONTACT_INFO.name,
+                phone: (document.getElementById('adminContactPhone').value || '').trim(),
+                zalo: (document.getElementById('adminContactZalo').value || '').trim(),
+                email: (document.getElementById('adminContactEmail').value || '').trim(),
+                desc: (document.getElementById('adminContactDesc').value || '').trim() || DEFAULT_CONTACT_INFO.desc
+            };
+            localStorage.setItem(STORAGE_KEYS.CONTACT, JSON.stringify(info));
+            if (firebaseDbRef) {
+                try { firebaseDbRef.ref('contactInfo').set(info); } catch (e) {}
+            }
+            showToast('Đã lưu thông tin liên hệ viết phần mềm giáo dục!', '📩');
+        }
+
+        function openContactModal() {
+            var info = getContactInfo();
+            document.getElementById('contactNameDisplay').textContent = info.name;
+            document.getElementById('contactDescDisplay').textContent = info.desc;
+            document.getElementById('contactPhoneDisplay').textContent = info.phone || 'Chưa cập nhật';
+            document.getElementById('contactZaloDisplay').textContent = info.zalo || 'Chưa cập nhật';
+            document.getElementById('contactEmailDisplay').textContent = info.email || 'Chưa cập nhật';
+
+            var callLink = document.getElementById('contactCallLink');
+            var cleanPhone = (info.phone || '').replace(/[^0-9+]/g, '');
+            if (cleanPhone) {
+                callLink.href = 'tel:' + cleanPhone;
+                callLink.classList.remove('hidden');
+            } else {
+                callLink.classList.add('hidden');
+            }
+
+            var zaloLink = document.getElementById('contactZaloLink');
+            var z = (info.zalo || '').trim();
+            if (z) {
+                if (!/^https?:\/\//i.test(z)) {
+                    var digits = z.replace(/[^0-9]/g, '');
+                    z = digits ? ('https://zalo.me/' + digits) : ('https://' + z);
+                }
+                zaloLink.href = z;
+                zaloLink.classList.remove('hidden');
+            } else {
+                zaloLink.classList.add('hidden');
+            }
+
+            showModalFlex('contactModal');
+        }
+
+        function copyContactInfo() {
+            var info = getContactInfo();
+            var lines = [
+                'Liên hệ viết phần mềm giáo dục: ' + info.name,
+                info.phone ? 'Điện thoại: ' + info.phone : '',
+                info.zalo ? 'Zalo/Link: ' + info.zalo : '',
+                info.email ? 'Email: ' + info.email : ''
+            ].filter(Boolean).join('\n');
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(lines).then(function() {
+                    showToast('Đã sao chép thông tin liên hệ!', '📋');
+                }).catch(function() {
+                    showToast('Không thể sao chép tự động.', '⚠️');
+                });
+            }
+        }
+
         function saveYoutubeSettings() {
+            var chk = document.getElementById('adminYtEnabled');
+            var enabled = chk ? !!chk.checked : true;
             var url = (document.getElementById('adminYtUrl').value || '').trim() || DEFAULT_YT_URL;
             var sec = document.getElementById('adminYtDuration').value || '10';
+            localStorage.setItem(STORAGE_KEYS.YT_ENABLED, enabled ? '1' : '0');
             localStorage.setItem(STORAGE_KEYS.YT_URL, url);
             localStorage.setItem(STORAGE_KEYS.YT_SEC, sec);
-            showToast('Đã lưu cấu hình Video YouTube (' + sec + ' giây)!', '📺');
+            updateAdminYtToggleLabel();
+            if (firebaseDbRef) {
+                try {
+                    firebaseDbRef.ref('ytGate').set({ enabled: enabled, url: url, sec: parseInt(sec, 10) || 0 });
+                } catch (e) {}
+            }
+            showToast('Đã lưu cấu hình YouTube (' + (enabled ? 'Đang BẬT • ' + sec + 's' : 'Đang TẮT') + ')!', '📺');
         }
 
         function initFirebaseFromRaw(rawStr) {
@@ -5213,14 +5852,29 @@
                 }
                 firebaseDbRef = firebase.database();
 
-                // Đồng bộ Bảng Xếp Hạng
-                firebaseDbRef.ref('records').limitToLast(150).on('value', function(snap) {
-                    var val = snap.val();
-                    if (val) {
-                        var arr = Object.keys(val).map(function(k) { return val[k]; }).reverse();
-                        gameRecords = arr;
-                        localStorage.setItem(STORAGE_KEYS.RECORDS, JSON.stringify(gameRecords));
+                // Đồng bộ Bảng Vàng hệ sinh thái (trang này + vuihoctinhoc.vercel.app)
+                var _localRecsCache = {};
+                var _ecoRecsCache = {};
+                function mergeEcosystemRecords() {
+                    var merged = [];
+                    Object.keys(_localRecsCache).forEach(function(k) { merged.push(_localRecsCache[k]); });
+                    Object.keys(_ecoRecsCache).forEach(function(k) { merged.push(_ecoRecsCache[k]); });
+                    if (merged.length === 0) return;
+                    merged.sort(function(a, b) { return (b.timestamp || 0) - (a.timestamp || 0); });
+                    gameRecords = merged.slice(0, 250);
+                    localStorage.setItem(STORAGE_KEYS.RECORDS, JSON.stringify(gameRecords));
+                    syncHeaderStats();
+                    if (!document.getElementById('leaderboardModal').classList.contains('hidden')) {
+                        switchLeaderboardTab(currentLbTab);
                     }
+                }
+                firebaseDbRef.ref('records').limitToLast(150).on('value', function(snap) {
+                    _localRecsCache = snap.val() || {};
+                    mergeEcosystemRecords();
+                });
+                firebaseDbRef.ref('ecosystemLeaderboard/records').limitToLast(150).on('value', function(snap) {
+                    _ecoRecsCache = snap.val() || {};
+                    mergeEcosystemRecords();
                 });
 
                 // Đồng bộ Danh sách Trò chơi từ Firebase (hỗ trợ cả dạng Array và Object)
@@ -5341,6 +5995,7 @@
                         var gid = target.getAttribute('data-game-id');
                         if (gid) {
                             e.preventDefault();
+                            window._lastClickedLabId = gid;
                             startPlayFlow(gid);
                         }
                         return;
@@ -5361,15 +6016,37 @@
           measurementId: "G-07VW2C5DFK"
         }`;
 
+
+        function updateLiveClock() {
+            var now = new Date();
+            var pad = function(n) { return n < 10 ? '0' + n : String(n); };
+            var timeStr = pad(now.getHours()) + ':' + pad(now.getMinutes()) + ':' + pad(now.getSeconds());
+            var dateStr = pad(now.getDate()) + '/' + pad(now.getMonth() + 1) + '/' + now.getFullYear();
+            var full = timeStr + ' • ' + dateStr;
+            var el = document.getElementById('liveClockText');
+            if (el) el.textContent = full;
+            var bEl = document.getElementById('bannerClockText');
+            if (bEl) bEl.textContent = full;
+        }
+
         window.addEventListener('DOMContentLoaded', function() {
             try { updateGamesCountIndicators(); } catch (e) { console.error(e); }
             try { renderGamesGrid(ALL_GAMES); } catch (e) { console.error(e); }
             try { populateClassSelector(); } catch (e) { console.error(e); }
             try { syncHeaderStats(); } catch (e) { console.error(e); }
+            try {
+                if (!studentInfo.name) {
+                    openOnboardingModal();
+                }
+            } catch (e) { console.error(e); }
             try { setupGlobalDelegation(); } catch (e) { console.error(e); }
             try {
                 var savedFb = localStorage.getItem(STORAGE_KEYS.FB_CFG) || DEFAULT_FB_CFG;
                 if (savedFb) initFirebaseFromRaw(savedFb);
+            } catch (e) { console.error(e); }
+            try {
+                updateLiveClock();
+                setInterval(updateLiveClock, 1000);
             } catch (e) { console.error(e); }
         });
     </script>
